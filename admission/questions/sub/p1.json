@@ -1,0 +1,1619 @@
+{
+  "questions": [
+    {
+      "type": "MCQ",
+      "description": "এক আলোকবর্ষ সমান কত km?",
+      "options": [
+        { "index": "A", "value": "$4.23 \\times 10^{10}$" },
+        { "index": "B", "value": "$9.46 \\times 10^{10}$" },
+        { "index": "C", "value": "$9.46 \\times 10^{12}$" },
+        { "index": "D", "value": "$4.23 \\times 10^{12}$" }
+      ],
+      "answers": ["C"],
+      "explanations": [
+        "$1 \\text{ Light year} = (3 \\times 10^8) \\times (3600 \\times 24 \\times 365)\\text{ m} = 9.46 \\times 10^{15}\\text{ m} = 9.46 \\times 10^{12}\\text{ km}$"
+      ],
+      "tags": {
+        "universities": [{ "name": "SUST", "years": ["25-26"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "১ ন্যানোমিটার = ?",
+      "options": [
+        { "index": "A", "value": "1 Å" },
+        { "index": "B", "value": "10 Å" },
+        { "index": "C", "value": "0.1 Å" },
+        { "index": "D", "value": "100 Å" }
+      ],
+      "answers": ["B"],
+      "explanations": [
+        "$1\\text{ nm} = 10^{-9}\\text{ m} = 10 \\times 10^{-10}\\text{ m} = 10\\text{ Å}$"
+      ],
+      "tags": {
+        "universities": [{ "name": "JnU", "years": ["24-25"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "বলবিদ্যার বিভিন্ন মৌলিক ভৌত রাশিসমূহ হলো-",
+      "options": [
+        { "index": "A", "value": "ভর, বল ও সময়" },
+        { "index": "B", "value": "ভর, দৈর্ঘ্য ও সময়" },
+        { "index": "C", "value": "বল, শক্তি ও সময়" },
+        { "index": "D", "value": "বল, ভর ও সময়" }
+      ],
+      "answers": ["B"],
+      "tags": {
+        "universities": [
+          { "name": "HSTU", "years": ["24-25"] },
+          { "name": "Agri", "years": ["20-21"] }
+        ],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "কোনটি মৌলিক এককের পরিমাপ নয়?",
+      "options": [
+        { "index": "A", "value": "সময়" },
+        { "index": "B", "value": "ভর" },
+        { "index": "C", "value": "ভরবেগ" },
+        { "index": "D", "value": "তাপমাত্রা" }
+      ],
+      "answers": ["C"],
+      "tags": {
+        "universities": [{ "name": "GST", "years": ["23-24"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "তাপধারণ ক্ষমতার মাত্রা কোনটি?",
+      "options": [
+        { "index": "A", "value": "$ML^2T^{-2}\\theta^{-1}$" },
+        { "index": "B", "value": "$M^{-1}L^2T^{-2}\\theta^{-1}$" },
+        { "index": "C", "value": "$MLT^{-2}\\theta^{-1}$" },
+        { "index": "D", "value": "$MLT^{-2}\\theta^{-2}$" }
+      ],
+      "answers": ["A"],
+      "tags": {
+        "universities": [{ "name": "RU", "years": ["23-24"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "এককের সঠিক ক্রম কোনটি?",
+      "options": [
+        { "index": "A", "value": "পারসেক > মেগামিটার > অ্যাংস্ট্রম > আলোকবর্ষ" },
+        { "index": "B", "value": "আলোকবর্ষ > পারসেক > মেগামিটার > অ্যাংস্ট্রম" },
+        { "index": "C", "value": "পারসেক > আলোকবর্ষ > মেগামিটার > অ্যাংস্ট্রম" },
+        { "index": "D", "value": "অ্যাংস্ট্রম > পারসেক > মেগামিটার > আলোকবর্ষ" }
+      ],
+      "answers": ["C"],
+      "explanations": [
+        "পারসেক ($pc$) $= 3.086 \\times 10^{16}\\text{ m}$, আলোকবর্ষ ($ly$) $= 9.461 \\times 10^{15}\\text{ m}$, মেগামিটার ($Mm$) $= 10^6\\text{ m}$, অ্যাংস্ট্রম ($Å$) $= 10^{-10}\\text{ m}$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "RU", "years": ["23-24"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "কোনটি মৌলিক রাশি নয়?",
+      "options": [
+        { "index": "A", "value": "তড়িৎ বিভব" },
+        { "index": "B", "value": "তাপমাত্রা" },
+        { "index": "C", "value": "দীপন মাত্রা" },
+        { "index": "D", "value": "পদার্থের পরিমাণ" }
+      ],
+      "answers": ["A"],
+      "tags": {
+        "universities": [
+          { "name": "CU", "years": ["23-24", "21-22", "13-14"] }
+        ],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "এক আলোকবর্ষ কত কিলোমিটার?",
+      "options": [
+        { "index": "A", "value": "$9.46 \\times 10^{12}\\text{ km}$" },
+        { "index": "B", "value": "$9.15 \\times 10^{15}\\text{ km}$" },
+        { "index": "C", "value": "$9.4 \\times 10^8\\text{ km}$" },
+        { "index": "D", "value": "$9.15 \\times 10^{-15}\\text{ km}$" }
+      ],
+      "answers": ["A"],
+      "explanations": [
+        "$1\\text{ ly} = 365 \\times 86400 \\times 3 \\times 10^8\\text{ m} = 9.46 \\times 10^{15}\\text{ m} = 9.46 \\times 10^{12}\\text{ km}$"
+      ],
+      "tags": {
+        "universities": [{ "name": "BUP FST", "years": ["23-24"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "দীপন তীব্রতার একক কোনটি?",
+      "options": [
+        { "index": "A", "value": "লুমেন" },
+        { "index": "B", "value": "ক্যান্ডেলা" },
+        { "index": "C", "value": "ডায়প্টার" },
+        { "index": "D", "value": "ওয়াট" }
+      ],
+      "answers": ["B"],
+      "tags": {
+        "universities": [{ "name": "CU", "years": ["22-23"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "মহাকর্ষীয় ধ্রুবকের মাত্রা কোনটি?",
+      "options": [
+        { "index": "A", "value": "$M^{-1}L^3T^{-2}$" },
+        { "index": "B", "value": "$ML^2T^{-2}$" },
+        { "index": "C", "value": "$M^{-2}L^3T^{-2}$" },
+        { "index": "D", "value": "$ML^3T^{-2}$" }
+      ],
+      "answers": ["A"],
+      "explanations": [
+        "$F = \\frac{Gm_1m_2}{d^2} \\Rightarrow G = \\frac{Fd^2}{m_1m_2}$, তাই $[G] = \\frac{[MLT^{-2}][L^2]}{[M^2]} = [M^{-1}L^3T^{-2}]$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "GST", "years": ["21-22"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "মাত্রাহীন রাশি কোনটি?",
+      "options": [
+        { "index": "A", "value": "কোণ" },
+        { "index": "B", "value": "বিকৃতি" },
+        { "index": "C", "value": "ঘনকোণ" },
+        { "index": "D", "value": "সবগুলো" }
+      ],
+      "answers": ["D"],
+      "tags": {
+        "universities": [{ "name": "JU", "years": ["21-22"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "1 মাইল ও 1 কিলোমিটার দূরত্বের পার্থক্য মিটারে কত হবে?",
+      "options": [
+        { "index": "A", "value": "0.609 m" },
+        { "index": "B", "value": "6.09 m" },
+        { "index": "C", "value": "60.9 m" },
+        { "index": "D", "value": "609 m" }
+      ],
+      "answers": ["D"],
+      "tags": {
+        "universities": [{ "name": "CU", "years": ["21-22"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "কোনটি চাপের মাত্রা সূত্র (Dimensional Formula)?",
+      "options": [
+        { "index": "A", "value": "$MLT^{-1}$" },
+        { "index": "B", "value": "$ML^{-1}T^{-2}$" },
+        { "index": "C", "value": "$ML^{-2}T^{-2}$" },
+        { "index": "D", "value": "$ML^{-2}T^{-1}$" }
+      ],
+      "answers": ["B"],
+      "explanations": [
+        "$\\text{চাপ} = \\frac{\\text{বল}}{\\text{ক্ষেত্রফল}} = \\frac{[MLT^{-2}]}{[L^2]} = [ML^{-1}T^{-2}]$"
+      ],
+      "tags": {
+        "universities": [{ "name": "CU", "years": ["21-22"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "Å (angstrom) একক কোন রাশির?",
+      "options": [
+        { "index": "A", "value": "দূরত্ব" },
+        { "index": "B", "value": "সময়" },
+        { "index": "C", "value": "গতিবেগ" },
+        { "index": "D", "value": "শক্তি" }
+      ],
+      "answers": ["A"],
+      "tags": {
+        "universities": [
+          { "name": "DU", "years": ["17-18"] },
+          { "name": "JnU", "years": ["13-14"] }
+        ],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "এককগুলোর সঠিক ক্রম কোনটি [বড় থেকে ছোট]?",
+      "options": [
+        { "index": "A", "value": "পারসেক > আলোকবর্ষ > কিলোমিটার > ফার্মি" },
+        { "index": "B", "value": "আলোকবর্ষ > পারসেক > কিলোমিটার > ফার্মি" },
+        { "index": "C", "value": "ফার্মি > পারসেক > কিলোমিটার > আলোকবর্ষ" },
+        { "index": "D", "value": "পারসেক > আলোকবর্ষ > কিলোমিটার > ফার্মি" }
+      ],
+      "answers": ["A"],
+      "explanations": [
+        "1 কিলোমিটার $= 10^3\\text{ m}$, 1 ফার্মি $= 10^{-15}\\text{ m}$, পারসেক ও আলোকবর্ষ আরও বড়।"
+      ],
+      "tags": {
+        "universities": [{ "name": "DU", "years": ["16-17"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "ন্যানো বুঝায় কোনটি?",
+      "options": [
+        { "index": "A", "value": "$10^{-6}$" },
+        { "index": "B", "value": "$10^{-9}$" },
+        { "index": "C", "value": "$10^{-12}$" },
+        { "index": "D", "value": "$10^{-15}$" }
+      ],
+      "answers": ["B"],
+      "tags": {
+        "universities": [{ "name": "RU", "years": ["15-16"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "নিচের কোনটি ভেক্টর রাশি?",
+      "options": [
+        { "index": "A", "value": "আয়তন" },
+        { "index": "B", "value": "চাপ" },
+        { "index": "C", "value": "ক্ষেত্রফল" },
+        { "index": "D", "value": "কাজ" }
+      ],
+      "tags": {
+        "universities": [{ "name": "JU", "years": ["19-20"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "ঘনকোণ বা ত্রিমাত্রিক কোণের এস আই (SI) একক কোনটি?",
+      "options": [
+        { "index": "A", "value": "রেডিয়ান" },
+        { "index": "B", "value": "স্টেরেডিয়ান" },
+        { "index": "C", "value": "ডিগ্রি" },
+        { "index": "D", "value": "রেডিয়ান" }
+      ],
+      "answers": ["B"],
+      "tags": {
+        "universities": [{ "name": "JU", "years": ["19-20", "18-19"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "মৌলিক একক হলো- (i) কি.গ্রা., মিটার ও সেকেন্ড (ii) সেকেন্ড ও ভোল্ট (iii) কেলভিন, ক্যান্ডেলা ও নিউটন। নিচের কোনটি সঠিক?",
+      "options": [
+        { "index": "A", "value": "i" },
+        { "index": "B", "value": "ii" },
+        { "index": "C", "value": "i, iii" },
+        { "index": "D", "value": "i, ii, iii" }
+      ],
+      "answers": ["A"],
+      "tags": {
+        "universities": [{ "name": "RU", "years": ["18-19"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "কৌণিক বেগের মাত্রা সমীকরণ কোনটি?",
+      "options": [
+        { "index": "A", "value": "$[LT^{-2}]$" },
+        { "index": "B", "value": "$[T^{-1}]$" },
+        { "index": "C", "value": "$[LT]$" },
+        { "index": "D", "value": "$[L^{-1}T]$" }
+      ],
+      "answers": ["B"],
+      "tags": {
+        "universities": [{ "name": "JU", "years": ["18-19"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "এক পারসেক কত আলোক বর্ষের সমান?",
+      "options": [
+        { "index": "A", "value": "3.26" },
+        { "index": "B", "value": "3.36" },
+        { "index": "C", "value": "3.46" },
+        { "index": "D", "value": "3.56" }
+      ],
+      "answers": ["A"],
+      "tags": {
+        "universities": [{ "name": "KU", "years": ["18-19"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "যদি $A = B^n C^m$ এবং A, B ও C এর মাত্রা যথাক্রমে $LT$, $L^2T^{-1}$ এবং $LT^2$ হয় তবে n ও m এর মান হবে-",
+      "options": [
+        { "index": "A", "value": "$\\frac{2}{3}, \\frac{1}{3}$" },
+        { "index": "B", "value": "2, 3" },
+        { "index": "C", "value": "$\\frac{4}{5}, \\frac{-1}{5}$" },
+        { "index": "D", "value": "$\\frac{1}{5}, \\frac{3}{5}$" }
+      ],
+      "explanations": [
+        "$LT = (L^2T^{-1})^n (LT^2)^m = L^{m+2n}T^{2m-n} \\Rightarrow 2n+m=1$ ও $-n+2m=1$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "DU", "years": ["17-18"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "শক্তির মাত্রা কোনটি?",
+      "options": [
+        { "index": "A", "value": "$MLT^{-2}$" },
+        { "index": "B", "value": "$ML^2T^{-1}$" },
+        { "index": "C", "value": "$M^2LT^{-2}$" },
+        { "index": "D", "value": "$ML^2T^{-2}$" }
+      ],
+      "answers": ["D"],
+      "explanations": [
+        "শক্তির মাত্রা = কাজের মাত্রা = বল × সরণ = $MLT^{-2} \\cdot L = ML^2T^{-2}$।"
+      ],
+      "tags": {
+        "universities": [
+          { "name": "DU", "years": ["17-18"] },
+          { "name": "JU", "years": ["09-10"] },
+          { "name": "CU", "years": ["07-08", "04-05"] }
+        ],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "আলোকবর্ষ (Light year) কীসের একক?",
+      "options": [
+        { "index": "A", "value": "দৈর্ঘ্য" },
+        { "index": "B", "value": "সময়" },
+        { "index": "C", "value": "গতিবেগ" },
+        { "index": "D", "value": "শক্তি" }
+      ],
+      "answers": ["A"],
+      "tags": {
+        "universities": [{ "name": "CU", "years": ["21-22"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "নিচের কোনটি মৌলিক একক?",
+      "options": [
+        { "index": "A", "value": "Coulomb" },
+        { "index": "B", "value": "Ampere" },
+        { "index": "C", "value": "Volt" },
+        { "index": "D", "value": "Ohm" }
+      ],
+      "answers": ["B"],
+      "tags": {
+        "universities": [{ "name": "RU", "years": ["20-21"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "নিচের কোনটি দ্বারা এক পিকো বুঝায়?",
+      "options": [
+        { "index": "A", "value": "$10^{-12}$" },
+        { "index": "B", "value": "$10^{12}$" },
+        { "index": "C", "value": "$10^{-9}$" },
+        { "index": "D", "value": "$10^9$" }
+      ],
+      "answers": ["A"],
+      "tags": {
+        "universities": [{ "name": "JU", "years": ["16-17"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "$[ML^{-1}T^{-2}]$ মাত্রা সমীকরণটি কার?",
+      "options": [
+        { "index": "A", "value": "ক্ষমতা" },
+        { "index": "B", "value": "গতিশক্তি" },
+        { "index": "C", "value": "পৃষ্ঠটান" },
+        { "index": "D", "value": "পীড়ন" }
+      ],
+      "answers": ["D"],
+      "explanations": [
+        "পীড়নের মাত্রা = $\\frac{\\text{বল}}{\\text{ক্ষেত্রফল}} = \\frac{[MLT^{-2}]}{[L^2]} = [ML^{-1}T^{-2}]$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "JU", "years": ["19-20"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "আলো শূন্য মাধ্যমে (Vacuum) 10 বছরে কত দূরত্ব অতিক্রম করে?",
+      "options": [
+        { "index": "A", "value": "$2.5 \\times 10^{13}\\text{ km}$" },
+        { "index": "B", "value": "$4.5 \\times 10^{13}\\text{ km}$" },
+        { "index": "C", "value": "$9.5 \\times 10^{13}\\text{ km}$" },
+        { "index": "D", "value": "$7.5 \\times 10^{13}\\text{ km}$" }
+      ],
+      "answers": ["C"],
+      "explanations": [
+        "$s = ct = 3 \\times 10^8 \\times 10 \\times 365 \\times 24 \\times 3600\\text{ m} \\approx 9.5 \\times 10^{13}\\text{ km}$ (একক রূপান্তর অনুযায়ী)।"
+      ],
+      "tags": {
+        "universities": [{ "name": "JnU", "years": ["14-15"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "নিচের কোনটি ক্ষমতার মাত্রা?",
+      "options": [
+        { "index": "A", "value": "$[ML^2T^2]$" },
+        { "index": "B", "value": "$[ML^{-2}T^{-2}]$" },
+        { "index": "C", "value": "$[ML^2T^{-3}]$" },
+        { "index": "D", "value": "$[ML^{-2}T^{-3}]$" }
+      ],
+      "answers": ["C"],
+      "explanations": [
+        "ক্ষমতার মাত্রা = $\\frac{\\text{কাজের মাত্রা}}{\\text{সময়ের মাত্রা}} = \\frac{[ML^2T^{-2}]}{[T]} = [ML^2T^{-3}]$।"
+      ],
+      "tags": {
+        "universities": [
+          { "name": "CU", "years": ["13-14", "09-10", "05-06"] },
+          { "name": "DU", "years": ["09-10"] },
+          { "name": "JU", "years": ["09-10"] }
+        ],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "L দৈর্ঘ্যের একটি ঘনকের উপর বল F প্রয়োগ করা হলো। যদি দৈর্ঘ্যের ত্রুটি 2% এবং বলের ত্রুটি 4% হয়, তাহলে গ্রহণযোগ্য চাপ হবে-",
+      "options": [
+        { "index": "A", "value": "2%" },
+        { "index": "B", "value": "4%" },
+        { "index": "C", "value": "6%" },
+        { "index": "D", "value": "8%" }
+      ],
+      "answers": ["D"],
+      "explanations": [
+        "$P = \\frac{F}{L^2} \\Rightarrow \\frac{\\Delta P}{P} = \\frac{\\Delta F}{F} + 2\\frac{\\Delta L}{L} = (4 + 2 \\times 2)\\% = 8\\%$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "Agri", "years": ["25-26"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "একটি গোলকের ব্যাসার্ধের পরিমাপ করা মান $R = 5.3 \\pm 0.1\\text{ cm}$ হলে আয়তনের ভুলের শতকরা পরিমাণ কত?",
+      "options": [
+        { "index": "A", "value": "4.3%" },
+        { "index": "B", "value": "5.7%" },
+        { "index": "C", "value": "6.8%" },
+        { "index": "D", "value": "9.0%" }
+      ],
+      "answers": ["B"],
+      "explanations": [
+        "$\\frac{\\delta R}{R} = \\frac{0.1}{5.3} \\times 100\\% = 1.887\\%$, $\\frac{\\delta V}{V} = 3 \\times 1.887\\% = 5.661\\% \\approx 5.7\\%$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "Agri", "years": ["24-25"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "কোনো একটি দণ্ডের পরিমাপকৃত দৈর্ঘ্য 20 cm এবং প্রকৃত মান 25 cm হলে পরিমাপের শতকরা ত্রুটি কত?",
+      "options": [
+        { "index": "A", "value": "20%" },
+        { "index": "B", "value": "15%" },
+        { "index": "C", "value": "25%" },
+        { "index": "D", "value": "10%" }
+      ],
+      "answers": ["A"],
+      "explanations": [
+        "$\\text{শতকরা ত্রুটি} = \\frac{|25 - 20|}{25} \\times 100\\% = 20\\%$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "BUP FST", "years": ["23-24"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "একটি তারের ব্যাসার্ধ $(3 \\pm 0.06)\\text{ mm}$ হলে এর প্রস্থচ্ছেদের ক্ষেত্রফল নির্ণয়ে ত্রুটি-",
+      "options": [
+        { "index": "A", "value": "2%" },
+        { "index": "B", "value": "3%" },
+        { "index": "C", "value": "5%" },
+        { "index": "D", "value": "4%" }
+      ],
+      "answers": ["D"],
+      "explanations": [
+        "$A = \\pi r^2 \\Rightarrow \\frac{\\Delta A}{A} \\times 100\\% = 2 \\times \\frac{0.06}{3} \\times 100\\% = 4\\%$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "GST", "years": ["21-22", "20-21"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "পুনরাবৃত্তিক ত্রুটি কোনটি?",
+      "options": [
+        { "index": "A", "value": "স্ক্রু-গজের শূন্য ত্রুটি" },
+        { "index": "B", "value": "দৃষ্টিভ্রম ত্রুটি" },
+        { "index": "C", "value": "অনিয়মিত ত্রুটি" },
+        { "index": "D", "value": "সামগ্রিক ত্রুটি" }
+      ],
+      "answers": ["A"],
+      "tags": {
+        "universities": [{ "name": "RU", "years": ["21-22"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "একটি গোলকের পরিমাপ্য ব্যাসার্ধ $(2.5 \\pm 0.2)\\text{ cm}$ হলে এর আয়তন পরিমাপের শতকরা ত্রুটি কত?",
+      "options": [
+        { "index": "A", "value": "0.08%" },
+        { "index": "B", "value": "0.24%" },
+        { "index": "C", "value": "8%" },
+        { "index": "D", "value": "24%" }
+      ],
+      "answers": ["D"],
+      "explanations": [
+        "$V = \\frac{4}{3}\\pi r^3 \\Rightarrow \\frac{\\Delta V}{V} \\times 100\\% = 3 \\times \\frac{0.2}{2.5} \\times 100\\% = 24\\%$।"
+      ],
+      "tags": {
+        "universities": [
+          { "name": "JU", "years": ["19-20"] },
+          { "name": "KU", "years": ["19-20"] },
+          { "name": "RU", "years": ["17-18"] }
+        ],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "পর্যবেক্ষকের কারণে পাঠে যে ত্রুটি আসে তাকে বলা হয়-",
+      "options": [
+        { "index": "A", "value": "দৈব ত্রুটি" },
+        { "index": "B", "value": "শূন্য ত্রুটি" },
+        { "index": "C", "value": "যান্ত্রিক ত্রুটি" },
+        { "index": "D", "value": "লম্বন ত্রুটি" }
+      ],
+      "answers": ["D"],
+      "tags": {
+        "universities": [
+          { "name": "JU", "years": ["19-20"] },
+          { "name": "CU", "years": ["18-19"] }
+        ],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "কোনো বস্তুর ভর $100\\text{ kg} \\pm 2\\%$ এবং আয়তন $10\\text{ m}^3 \\pm 3\\%$ হলে ঐ বস্তুর ঘনত্বের শতকরা ত্রুটি কত হবে?",
+      "options": [
+        { "index": "A", "value": "0.1%" },
+        { "index": "B", "value": "0.5%" },
+        { "index": "C", "value": "5%" },
+        { "index": "D", "value": "10%" }
+      ],
+      "answers": ["C"],
+      "explanations": [
+        "$\\rho = \\frac{M}{V} \\Rightarrow \\frac{\\delta\\rho}{\\rho} \\times 100\\% = 2\\% + 3\\% = 5\\%$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "BAU", "years": ["18-19"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "একটি দণ্ডের পরিমাপকৃত দৈর্ঘ্য 100 cm এবং প্রকৃত মান 100.4 cm হলে, এর পরিমাপের শতকরা ত্রুটি কত?",
+      "options": [
+        { "index": "A", "value": "0.0398" },
+        { "index": "B", "value": "0.398" },
+        { "index": "C", "value": "0.4" },
+        { "index": "D", "value": "0.4016" }
+      ],
+      "answers": ["B"],
+      "explanations": [
+        "$\\frac{100.4 - 100}{100.4} \\times 100\\% = \\frac{100}{251}\\% \\approx 0.398\\%$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "KU", "years": ["17-18"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "10 m দৈর্ঘ্য পরিমাপে ত্রুটির পরিমাণ 10 cm হলে ত্রুটির হার কত?",
+      "options": [
+        { "index": "A", "value": "0.01%" },
+        { "index": "B", "value": "0.1%" },
+        { "index": "C", "value": "1%" },
+        { "index": "D", "value": "10%" }
+      ],
+      "answers": ["C"],
+      "explanations": [
+        "$\\frac{10 \\times 10^{-2}}{10} \\times 100\\% = 1\\%$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "JU", "years": ["16-17"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "একটি গোলকের ব্যাসার্ধ পরিমাপে 1.2% ভুল হলে ঐ গোলকের আয়তন পরিমাপে শতকরা কত ভুল হবে?",
+      "options": [
+        { "index": "A", "value": "1.20%" },
+        { "index": "B", "value": "3.64%" },
+        { "index": "C", "value": "3.60%" },
+        { "index": "D", "value": "2.40%" }
+      ],
+      "answers": ["C"],
+      "explanations": [
+        "$\\frac{\\Delta V}{V} \\times 100\\% = 3 \\times 1.2\\% = 3.6\\%$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "KU", "years": ["14-15"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "একটি স্ক্রু-গজের বৃত্তাকার স্কেলের ভাগ সংখ্যা 50 এবং পিচ এর মান 1 mm হলে এর লঘিষ্ঠ ধ্রুবকের মান কত?",
+      "options": [
+        { "index": "A", "value": "0.1 mm" },
+        { "index": "B", "value": "0.01 mm" },
+        { "index": "C", "value": "0.2 mm" },
+        { "index": "D", "value": "0.02 mm" }
+      ],
+      "answers": ["D"],
+      "explanations": [
+        "$LC = \\frac{\\text{পিচ}}{\\text{ভাগ সংখ্যা}} = \\frac{1\\text{ mm}}{50} = 0.02\\text{ mm}$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "JnU", "years": ["25-26"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["ভার্নিয়ার ক্যালিপার্স, স্ক্রু-গজ ও স্ফেরোমিটার"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "কোন স্ফেরোমিটারে +0.02 cm zero error রয়েছে। zero error সংশোধন না করলে স্ফেরোমিটার দ্বারা নির্ণীত বক্রতার ব্যাসার্ধ হবে-",
+      "options": [
+        { "index": "A", "value": "প্রকৃত মানের চেয়ে কম" },
+        { "index": "B", "value": "প্রকৃত মানের চেয়ে বেশি" },
+        { "index": "C", "value": "প্রকৃত মানের সমান" },
+        { "index": "D", "value": "নির্ভর করে না" }
+      ],
+      "tags": {
+        "universities": [{ "name": "RU", "years": ["25-26"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["ভার্নিয়ার ক্যালিপার্স, স্ক্রু-গজ ও স্ফেরোমিটার"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "স্ফেরোমিটারের সাহায্যে একটি উত্তল লেন্সের উচ্চতা পরিমাপ করে গড় উচ্চতা 5.21 cm এবং সমতল কাঁচ প্লেটের উচ্চতা 0.25 cm পাওয়া গেল। স্ফেরোমিটারের তিন পায়ের মধ্যবর্তী দূরত্ব যথাক্রমে 6.3 cm, 6.5 cm ও 6.4 cm। উত্তল লেন্সটির গভীরতা ও কাঁচ প্লেটের উচ্চতা একই হলে উত্তল লেন্সটির বক্রতার ব্যাসার্ধ নির্ণয় করো।",
+      "options": [
+        { "index": "A", "value": "3.65 cm" },
+        { "index": "B", "value": "3.68 cm" },
+        { "index": "C", "value": "3.86 cm" },
+        { "index": "D", "value": "3.58 cm" }
+      ],
+      "answers": ["C"],
+      "explanations": [
+        "$d_{avg} = 6.4\\text{ cm}$, $h = 5.21 - 0.25 = 4.96\\text{ cm}$, $R = \\frac{d^2}{6h} + \\frac{h}{2} \\approx 3.86\\text{ cm}$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "GST", "years": ["23-24"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["ভার্নিয়ার ক্যালিপার্স, স্ক্রু-গজ ও স্ফেরোমিটার"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "স্ফেরোমিটারের বৃত্তাকার স্কেলটি সম্পূর্ণ একবার ঘুরালে রৈখিক স্কেল বরাবর যে দূরত্ব অতিক্রম করে তাকে কী বলে?",
+      "options": [
+        { "index": "A", "value": "পিচ" },
+        { "index": "B", "value": "লঘিষ্ঠ গণন" },
+        { "index": "C", "value": "ভার্নিয়ার ধ্রুবক" },
+        { "index": "D", "value": "কোনোটিই নয়" }
+      ],
+      "answers": ["A"],
+      "tags": {
+        "universities": [{ "name": "RU", "years": ["23-24"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["ভার্নিয়ার ক্যালিপার্স, স্ক্রু-গজ ও স্ফেরোমিটার"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "একটি গোলীয় তলের বক্রতার ব্যাসার্ধ পরিমাপ করা যায় কোনটি দ্বারা?",
+      "options": [
+        { "index": "A", "value": "স্লাইড ক্যালিপার্স" },
+        { "index": "B", "value": "স্ক্রু-গজ" },
+        { "index": "C", "value": "স্ফেরোমিটার" },
+        { "index": "D", "value": "কোনোটিই নয়" }
+      ],
+      "answers": ["C"],
+      "tags": {
+        "universities": [{ "name": "RU", "years": ["22-23"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["ভার্নিয়ার ক্যালিপার্স, স্ক্রু-গজ ও স্ফেরোমিটার"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "এক শিক্ষার্থী একটি তারের ব্যাসার্ধ নির্ণয়ের জন্য 0.01 mm লঘিষ্ঠ গণনের একটি স্ক্রু-গজ ব্যবহার করল। তার প্রাপ্ত ফলাফলের সঠিক মান কোনটি?",
+      "options": [
+        { "index": "A", "value": "14 mm" },
+        { "index": "B", "value": "14.1 mm" },
+        { "index": "C", "value": "14.02 mm" },
+        { "index": "D", "value": "14.021 mm" }
+      ],
+      "answers": ["C"],
+      "explanations": [
+        "লঘিষ্ঠ গণন 0.01 mm হওয়ায় দশমিকের পর দুই ঘর পর্যন্ত সূক্ষ্মভাবে মাপা সম্ভব।"
+      ],
+      "tags": {
+        "universities": [{ "name": "RU", "years": ["21-22"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["ভার্নিয়ার ক্যালিপার্স, স্ক্রু-গজ ও স্ফেরোমিটার"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "একটি স্লাইড ক্যালিপার্সের ভার্নিয়ার স্কেলে 50 টি ভাগ আছে যা প্রধান স্কেলের 49 ভাগের সাথে মিলে যায়। ভার্নিয়ার ধ্রুবক কত? [দেওয়া আছে, প্রতি সে.মি. এ প্রধান স্কেলে 20 টি ভাগ।]",
+      "options": [
+        { "index": "A", "value": "$100\\text{ }\\mu\\text{m}$" },
+        { "index": "B", "value": "$1000\\text{ }\\mu\\text{m}$" },
+        { "index": "C", "value": "$10\\text{ }\\mu\\text{m}$" },
+        { "index": "D", "value": "$1\\text{ }\\mu\\text{m}$" }
+      ],
+      "answers": ["C"],
+      "explanations": [
+        "$VC = \\frac{s}{n} = \\frac{1/20}{50}\\text{ cm} = 10^{-3}\\text{ cm} = 10\\text{ }\\mu\\text{m}$।"
+      ],
+      "tags": {
+        "universities": [{ "name": "CU", "years": ["18-19"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["ভার্নিয়ার ক্যালিপার্স, স্ক্রু-গজ ও স্ফেরোমিটার"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "স্ক্রু-গজ দ্বারা ন্যূনতম কত দূরত্ব মাপা যাবে?",
+      "options": [
+        { "index": "A", "value": "1 mm" },
+        { "index": "B", "value": "0.01 mm" },
+        { "index": "C", "value": "0.1 mm" },
+        { "index": "D", "value": "যন্ত্রের ন্যূনাঙ্ক" }
+      ],
+      "tags": {
+        "universities": [{ "name": "CU", "years": ["14-15"] }],
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["ভার্নিয়ার ক্যালিপার্স, স্ক্রু-গজ ও স্ফেরোমিটার"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "কোন বিজ্ঞানী তরল পদার্থে নিমজ্জিত বস্তুর উপর ক্রিয়াশীল বলের সূত্র প্রদান করেন?",
+      "options": [
+        { "index": "A", "value": "সাইকেল ফ্যানে" },
+        { "index": "B", "value": "নিউটন" },
+        { "index": "C", "value": "আর্কিমিডিস" },
+        { "index": "D", "value": "এরা কেউ নন" }
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["বিবিধ"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "আলোক তড়িৎ ক্রিয়ার ব্যাখ্যা প্রদান করেন কে?",
+      "options": [
+        { "index": "A", "value": "নিউটন" },
+        { "index": "B", "value": "আইনস্টাইন" },
+        { "index": "C", "value": "কম্পটন" },
+        { "index": "D", "value": "প্ল্যাঙ্ক" }
+      ],
+      "answers": ["B"],
+      "explanations": [
+        "আলোক তড়িৎ ক্রিয়ার ব্যাখ্যা দিয়েছেন আলবার্ট আইনস্টাইন।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["বিবিধ"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "যদি $v$ = দ্রুতি, $r$ = ব্যাসার্ধ এবং $g$ = অভিকর্ষজ ত্বরণ হয়, তাহলে নিম্নের কোন রাশিটি মাত্রাহীন?",
+      "options": [
+        { "index": "A", "value": "$\\frac{v^2}{rg}$" },
+        { "index": "B", "value": "$\\frac{v^2r}{g}$" },
+        { "index": "C", "value": "$v^2rg$" }
+      ],
+      "answers": ["A"],
+      "explanations": [
+        "$\\frac{v^2}{rg} = \\frac{(LT^{-1})^2}{L \\cdot LT^{-2}} = 1$।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "ফোটন কণিকার শক্তি $E = h\\nu$, যেখানে $\\nu$ = কম্পাঙ্ক এবং $h$ = প্ল্যাঙ্ক ধ্রুবক। $h$ এর মাত্রা কোন রাশিটির মাত্রার সমান?",
+      "options": [
+        { "index": "A", "value": "কৌণিক ভরবেগ" },
+        { "index": "B", "value": "রৈখিক ভরবেগ" },
+        { "index": "C", "value": "বল" },
+        { "index": "D", "value": "ক্ষমতা" }
+      ],
+      "answers": ["A"],
+      "explanations": [
+        "$h$ এবং কৌণিক ভরবেগ ($mvr$) উভয়ের মাত্রা $[ML^2T^{-1}]$।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "$y = A \\sin(\\omega t - kx)$ সমীকরণটিতে $\\omega$ এর মাত্রা হলো-",
+      "options": [
+        { "index": "A", "value": "$M^0LT$" },
+        { "index": "B", "value": "$M^0L^0T^{-1}$" },
+        { "index": "C", "value": "$M^0L^{-1}$" },
+        { "index": "D", "value": "$M^0LT^{-1}$" }
+      ],
+      "answers": ["B"],
+      "explanations": [
+        "$\\omega = \\frac{v}{r} = T^{-1} = M^0L^0T^{-1}$।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "কোন দুটি রাশির মাত্রা একই হবে?",
+      "options": [
+        { "index": "A", "value": "ভরবেগ ও পীড়ন" },
+        { "index": "B", "value": "বলের ভ্রামক ও চাপ" },
+        { "index": "C", "value": "টর্ক ও কাজ" },
+        { "index": "D", "value": "বল এবং টর্ক" }
+      ],
+      "answers": ["C"],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "একটি অগ্রগামী তরঙ্গের সমীকরণকে $y = A \\sin(\\omega t - kx)$ প্রকাশ করা যায়। সমীকরণে $k$ এর মাত্রা বা একক হবে-",
+      "options": [
+        { "index": "A", "value": "কম্পাঙ্ক" },
+        { "index": "B", "value": "বেগ" },
+        { "index": "C", "value": "তরঙ্গদৈর্ঘ্য" },
+        { "index": "D", "value": "তরঙ্গদৈর্ঘ্যের বিপরীত" }
+      ],
+      "answers": ["D"],
+      "explanations": [
+        "$k$ এর একক $\\text{m}^{-1}$, যা তরঙ্গদৈর্ঘ্যের বিপরীত।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "নিচের কোন রাশিদ্বয় ভেক্টর রাশি?",
+      "options": [
+        { "index": "A", "value": "ত্বরণ, দ্রুতি" },
+        { "index": "B", "value": "সরণ, বেগ" },
+        { "index": "C", "value": "ভর, সময়" },
+        { "index": "D", "value": "ক্ষমতা, ওজন" }
+      ],
+      "answers": ["B"],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "$m$ দ্বারা ভর এবং $c$ দ্বারা আলোর দ্রুতি প্রকাশ করা হলে $mc^2$ এর মাত্রা সমীকরণ হবে-",
+      "options": [
+        { "index": "A", "value": "$[ML^2T^{-2}]$" },
+        { "index": "B", "value": "$[M^0L^2T^{-2}]$" },
+        { "index": "C", "value": "$[ML^{-2}T^{-2}]$" },
+        { "index": "D", "value": "$[MLT^{-1}]$" }
+      ],
+      "answers": ["A"],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "'Joule' কী ধরনের একক?",
+      "options": [
+        { "index": "A", "value": "কম্পিত" },
+        { "index": "B", "value": "জটিল" },
+        { "index": "C", "value": "লব্ধ" },
+        { "index": "D", "value": "মৌলিক" }
+      ],
+      "answers": ["C"],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "বিনা প্রমাণে কোনো কিছু মেনে নেওয়াকে কী বলে?",
+      "options": [
+        { "index": "A", "value": "তত্ত্ব" },
+        { "index": "B", "value": "স্বীকার্য" },
+        { "index": "C", "value": "নীতি" },
+        { "index": "D", "value": "ধারণা" }
+      ],
+      "answers": ["B"],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["বিবিধ"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "ব্যবহারিক একক সম্পর্কিত কোন তথ্যটি সঠিক নয়?",
+      "options": [
+        { "index": "A", "value": "বৈদ্যুতিক বিভব ভোল্ট" },
+        { "index": "B", "value": "দীপন ক্ষমতা ডায়াপ্টার" },
+        { "index": "C", "value": "টর্ক নিউটন-মিটার" },
+        { "index": "D", "value": "শব্দের তীক্ষ্ণতা ডেসিবেল" }
+      ],
+      "answers": ["B"],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "আপেক্ষিক ত্রুটি ও শতকরা ত্রুটির মধ্যে সম্পর্ক-",
+      "options": [
+        { "index": "A", "value": "শতকরা ত্রুটি = আপেক্ষিক ত্রুটি × 100" },
+        { "index": "B", "value": "শতকরা ত্রুটি = আপেক্ষিক ত্রুটি × 100%" },
+        { "index": "C", "value": "আপেক্ষিক ত্রুটি = শতকরা ত্রুটি × 100" },
+        { "index": "D", "value": "আপেক্ষিক ত্রুটি = শতকরা ত্রুটি × 100%" }
+      ],
+      "answers": ["B"],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "একটি তারের প্রবাহমাত্রা $(2.5 \\pm 0.5)\\text{ A}$ এবং দুই প্রান্তের বিভব পার্থক্য $(40 \\pm 1)\\text{ V}$ হলে তারটির রোধ-",
+      "options": [
+        { "index": "A", "value": "$(16 \\pm 1.0)\\text{ }\\Omega$" },
+        { "index": "B", "value": "$(16 \\pm 3.6)\\text{ }\\Omega$" },
+        { "index": "C", "value": "$(16 \\pm 3)\\text{ }\\Omega$" },
+        { "index": "D", "value": "$(16 \\pm 0.5)\\text{ }\\Omega$" }
+      ],
+      "answers": ["B"],
+      "explanations": [
+        "$R = \\frac{V}{I} = 16\\text{ }\\Omega$, $\\frac{\\Delta R}{R} = \\frac{\\Delta V}{V} + \\frac{\\Delta I}{I} \\Rightarrow \\Delta R = 3.6\\text{ }\\Omega$।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "একটি সিলিন্ডারের দৈর্ঘ্য $\\frac{7}{22}$ মিটার। যদি উহার আয়তন $4\\text{ m}^3$ হয়, তাহলে উহার ব্যাস কত হবে?",
+      "options": [
+        { "index": "A", "value": "1 m" },
+        { "index": "B", "value": "4 m" },
+        { "index": "C", "value": "$\\frac{22}{7}\\text{ m}$" },
+        { "index": "D", "value": "2 m" }
+      ],
+      "answers": ["B"],
+      "explanations": [
+        "$V = \\pi r^2 h \\Rightarrow 4 = \\frac{22}{7} r^2 \\frac{7}{22} \\Rightarrow r = 2\\text{ m} \\Rightarrow d = 4\\text{ m}$।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "$L$ দৈর্ঘ্যের একটি বর্গক্ষেত্রের ওপর $F$ বল প্রয়োগ করা হয়েছে। $L$-এর মাপে ত্রুটি 2% এবং $F$-এর পরিমাপে ত্রুটি 4% হলে চাপের ক্ষেত্রে গ্রহণযোগ্য ত্রুটি হবে-",
+      "options": [
+        { "index": "A", "value": "2%" },
+        { "index": "B", "value": "4%" },
+        { "index": "C", "value": "6%" },
+        { "index": "D", "value": "8%" }
+      ],
+      "answers": ["D"],
+      "explanations": [
+        "$\\frac{\\delta P}{P} = \\frac{\\delta F}{F} + 2\\frac{\\delta L}{L} = 4\\% + 2(2\\%) = 8\\%$।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "একটি পাতের দৈর্ঘ্য $(5 \\pm 0.1)\\text{ cm}$ এবং প্রস্থ $(2 \\pm 0.01)\\text{ cm}$ হলে পাতের ক্ষেত্রফল-",
+      "options": [
+        { "index": "A", "value": "$(10 \\pm 0.25)\\text{ cm}^2$" },
+        { "index": "B", "value": "$(10 \\pm 0.1)\\text{ cm}^2$" },
+        { "index": "C", "value": "$(10 \\pm 0.01)\\text{ cm}^2$" },
+        { "index": "D", "value": "$(10 \\pm 0.001)\\text{ cm}^2$" }
+      ],
+      "answers": ["A"],
+      "explanations": [
+        "$A = 5 \\times 2 = 10\\text{ cm}^2$, $\\Delta A = 10(\\frac{0.1}{5} + \\frac{0.01}{2}) = 0.25\\text{ cm}^2$।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "একটি স্লাইড ক্যালিপার্সের ভার্নিয়ার স্কেলের $n$ ভাগ মূল স্কেলের $(n-1)$ ভাগের সাথে মিলে যায়। মূল স্কেলে 1 ভাগের মান $x\\text{ mm}$। যন্ত্রের ভার্নিয়ার ধ্রুবক কত?",
+      "options": [
+        { "index": "A", "value": "$x\\text{ cm}$" },
+        { "index": "B", "value": "$(n-1)\\text{ cm}$" },
+        { "index": "C", "value": "$\\frac{1}{n+1}\\text{ cm}$" },
+        { "index": "D", "value": "$\\frac{1}{10n}\\text{ cm}$" }
+      ],
+      "answers": ["D"],
+      "explanations": [
+        "$VC = \\frac{s}{n} = \\frac{0.1\\text{ cm}}{n} = \\frac{1}{10n}\\text{ cm}$।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["ভার্নিয়ার ক্যালিপার্স, স্ক্রু-গজ ও স্ফেরোমিটার"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "কোনো গোলীয় তলের বক্রতার ব্যাসার্ধ নির্ণয় করার জন্য কোন সমীকরণটি ব্যবহার করা হয়?",
+      "options": [
+        { "index": "A", "value": "$R = \\frac{d^2}{2} + \\frac{h}{2}$" },
+        { "index": "B", "value": "$R = \\frac{d}{h} + \\frac{h}{2}$" },
+        { "index": "C", "value": "$R = \\frac{d^2}{6h} + \\frac{h}{2}$" },
+        { "index": "D", "value": "$R = \\frac{d^2}{12} + \\frac{h}{d}$" }
+      ],
+      "answers": ["C"],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["ভার্নিয়ার ক্যালিপার্স, স্ক্রু-গজ ও স্ফেরোমিটার"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "MCQ",
+      "description": "তড়িৎচুম্বকীয় তরঙ্গ তত্ত্ব আবিষ্কার করেন-",
+      "options": [
+        { "index": "A", "value": "হাইগেনস" },
+        { "index": "B", "value": "গ্যালিলিও" },
+        { "index": "C", "value": "ম্যাক্সওয়েল" },
+        { "index": "D", "value": "আইনস্টাইন" }
+      ],
+      "answers": ["C"],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["বিবিধ"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Written",
+      "description": "একটি স্ক্রু-গজের বৃত্তাকার স্কেলটি 100টি সমানভাগে বিভক্ত। এর স্ক্রু পিচ 1 mm। দেখা গেল স্ক্রু গজটির যান্ত্রিক ত্রুটি -0.02 mm। যন্ত্রটির সাহায্যে একটি তারের ব্যাস পরিমাপের সময় দেখা গেল, মূল স্কেলের পাঠ = 2 mm এবং বৃত্তাকার স্কেলের পাঠ = 28। তারটির সঠিক ব্যাস কত?",
+      "answers": ["2.30 mm"],
+      "explanations": [
+        "লঘিষ্ঠ গণন $= \\frac{1\\text{ mm}}{100} = 0.01\\text{ mm}$। ব্যাস $= L + C \\times LC - e = 2 + 28 \\times 0.01 - (-0.02) = 2.30\\text{ mm}$।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["ভার্নিয়ার ক্যালিপার্স, স্ক্রু-গজ ও স্ফেরোমিটার"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Written",
+      "description": "থার্মোমিটারের সাহায্যে কোনো কক্ষের তাপমাত্রা $(40 \\pm 1)^\\circ\\text{C}$ পাওয়া গেল। পরম ত্রুটি, আপেক্ষিক ত্রুটি ও শতকরা ত্রুটি হিসাব কর।",
+      "answers": ["1°C, 0.025, 2.5%"],
+      "explanations": [
+        "পরম ত্রুটি $= 1^\\circ\\text{C}$, আপেক্ষিক ত্রুটি $= \\frac{1}{40} = 0.025$, শতকরা ত্রুটি $= 0.025 \\times 100\\% = 2.5\\%$।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Written",
+      "description": "স্ফেরোমিটারের তিন পায়ের গড় দূরত্ব 25 mm। তিন পায়ের তল হতে বক্রতলের উচ্চতা 5 mm হলে, বক্রতার ব্যাসার্ধ কত?",
+      "answers": ["$\\frac{70}{3}\\text{ mm}$"],
+      "explanations": [
+        "$R = \\frac{d^2}{6h} + \\frac{h}{2} = \\frac{25^2}{6 \\times 5} + \\frac{5}{2} = \\frac{125}{6} + \\frac{5}{2} = \\frac{70}{3}\\text{ mm}$।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["ভার্নিয়ার ক্যালিপার্স, স্ক্রু-গজ ও স্ফেরোমিটার"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Written",
+      "description": "কোনো বস্তুর মুক্তিবেগ $v_e$ পৃথিবীর ব্যাসার্ধ $R$ এবং অভিকর্ষজ ত্বরণ $g$-এর উপর নির্ভরশীল। মাত্রা বিশ্লেষণের সাহায্যে ওই ভৌত রাশিগুলোর মধ্যে সম্পর্ক স্থাপন কর।",
+      "answers": ["$v_e = k\\sqrt{Rg}$"],
+      "explanations": [
+        "$v_e = k R^m g^n \\Rightarrow LT^{-1} = L^{m+n}T^{-2n} \\Rightarrow m = \\frac{1}{2}, n = \\frac{1}{2} \\Rightarrow v_e = k\\sqrt{Rg}$।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["রাশি, একক ও মাত্রা"] }]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Written",
+      "description": "একটি দোলকের দৈর্ঘ্য $(1 \\pm 0.01)\\text{ m}$ এবং পর্যায়কাল $(2.0 \\pm 0.1)\\text{ s}$ হলে অভিকর্ষজ ত্বরণ পরিমাপে শতকরা ত্রুটি কত?",
+      "answers": ["11%"],
+      "explanations": [
+        "$g = 4\\pi^2 L T^{-2} \\Rightarrow \\frac{\\delta g}{g} = \\frac{\\delta L}{L} + 2\\frac{\\delta T}{T} = \\frac{0.01}{1} + 2\\frac{0.1}{2.0} = 0.11 = 11\\%$।"
+      ],
+      "tags": {
+        "subjects": [
+          {
+            "name": "পদার্থবিজ্ঞান",
+            "paper": "১ম পত্র",
+            "chapters": [{ "name": "ভৌত জগৎ ও পরিমাপ", "topics": ["পরিমাপের ত্রুটি"] }]
+          }
+        ]
+      }
+    }
+  ]
+}
