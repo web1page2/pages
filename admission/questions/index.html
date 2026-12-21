@@ -1,1 +1,611 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Question Bank & Exam Mode</title>
+
+  <!-- KaTeX for LaTeX rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --tag-bg: #eef2ff;
+      --tag-text: #3730a3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    select, input[type="search"], button {
+      font: inherit;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover { background: var(--primary-hover); }
+
+    button.active-mode {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: #fef3c7;
+      color: #92400e;
+      display: none;
+    }
+
+    .timer.show { display: inline-block; }
+
+    main {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
+    }
+
+    .summary-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .q-desc {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      white-space: pre-wrap;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .option:hover { background: #f8fafc; }
+
+    .option input { margin-top: 3px; }
+
+    .option.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option.correct {
+      border-color: var(--correct-border);
+      background: var(--correct-bg);
+    }
+
+    .option.wrong {
+      border-color: var(--wrong-border);
+      background: var(--wrong-bg);
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      font-size: 0.94rem;
+      white-space: pre-wrap;
+      display: none;
+    }
+
+    .explanation.show { display: block; }
+
+    .tags {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+    }
+
+    .exam-footer {
+      position: sticky;
+      bottom: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .exam-footer.show { display: flex; }
+
+    .alert {
+      background: #fff;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .katex-display {
+      margin: 0.5em 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Question Bank</h1>
+      <span id="timer" class="timer">00:00</span>
+    </div>
+    <div class="controls">
+      <input type="search" id="searchInput" placeholder="Search questions or tags..." />
+      <select id="subjectFilter">
+        <option value="">All Subjects</option>
+      </select>
+      <button id="modeToggleBtn" type="button">Exam Mode: OFF</button>
+      <button id="resetBtn" type="button">Reset</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="summary-bar">
+      <div id="statsText">Loading questions from <code>sub/p1.json</code>...</div>
+      <div id="scoreText"></div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div id="examFooter" class="exam-footer">
+      <div id="progressText">Answered: 0 / 0</div>
+      <div style="display:flex; gap:10px;">
+        <button id="submitExamBtn" class="primary" type="button">Submit Exam</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const DATA_URL = "sub/p1.json";
+
+    let allQuestions = [];
+    let filteredQuestions = [];
+    let examMode = false;
+    let examSubmitted = false;
+    let userAnswers = {}; // { [qIndex]: Set<string> }
+    let timerInterval = null;
+    let secondsElapsed = 0;
+
+    const container = document.getElementById("questionsContainer");
+    const searchInput = document.getElementById("searchInput");
+    const subjectFilter = document.getElementById("subjectFilter");
+    const modeToggleBtn = document.getElementById("modeToggleBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const submitExamBtn = document.getElementById("submitExamBtn");
+    const examFooter = document.getElementById("examFooter");
+    const statsText = document.getElementById("statsText");
+    const scoreText = document.getElementById("scoreText");
+    const progressText = document.getElementById("progressText");
+    const timerEl = document.getElementById("timer");
+
+    function renderMath(el) {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    }
+
+    function formatTime(totalSec) {
+      const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      secondsElapsed = 0;
+      timerEl.textContent = "00:00";
+      timerEl.classList.add("show");
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        timerEl.textContent = formatTime(secondsElapsed);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function getSubjects(q) {
+      return (q.tags?.subjects || []).map(s => s.name).filter(Boolean);
+    }
+
+    function flattenTags(q) {
+      const tags = [];
+      (q.tags?.universities || []).forEach(u => {
+        if (u.name) {
+          const yrs = (u.years || []).filter(Boolean).join(", ");
+          tags.push(yrs ? `${u.name} (${yrs})` : u.name);
+        }
+      });
+      (q.tags?.subjects || []).forEach(s => {
+        if (s.name) tags.push(s.paper ? `${s.name} - ${s.paper}` : s.name);
+        (s.chapters || []).forEach(c => {
+          if (c.name) tags.push(c.name);
+          (c.topics || []).forEach(t => { if (t) tags.push(t); });
+        });
+      });
+      return tags;
+    }
+
+    function populateSubjectFilter() {
+      const set = new Set();
+      allQuestions.forEach(q => getSubjects(q).forEach(name => set.add(name)));
+      const current = subjectFilter.value;
+      subjectFilter.innerHTML = '<option value="">All Subjects</option>';
+      [...set].sort().forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        subjectFilter.appendChild(opt);
+      });
+      subjectFilter.value = current;
+    }
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      const subj = subjectFilter.value;
+
+      filteredQuestions = allQuestions
+        .map((q, originalIndex) => ({ q, originalIndex }))
+        .filter(({ q }) => {
+          const matchesSubject = !subj || getSubjects(q).includes(subj);
+          if (!matchesSubject) return false;
+          if (!query) return true;
+          const haystack = [
+            q.description || "",
+            ...(q.options || []).map(o => o.value || ""),
+            ...flattenTags(q)
+          ].join(" ").toLowerCase();
+          return haystack.includes(query);
+        });
+
+      render();
+    }
+
+    function isQuestionCorrect(q, originalIndex) {
+      const expected = new Set((q.answers || []).map(a => String(a).trim()));
+      const chosen = userAnswers[originalIndex] || new Set();
+      if (expected.size === 0) return false;
+      if (expected.size !== chosen.size) return false;
+      for (const ans of expected) {
+        if (!chosen.has(ans)) return false;
+      }
+      return true;
+    }
+
+    function updateProgressAndScore() {
+      const total = allQuestions.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      allQuestions.forEach((q, idx) => {
+        const chosen = userAnswers[idx];
+        if (chosen && chosen.size > 0) answeredCount++;
+        if (isQuestionCorrect(q, idx)) correctCount++;
+      });
+
+      progressText.textContent = `Answered: ${answeredCount} / ${total}`;
+      statsText.textContent = `Showing ${filteredQuestions.length} of ${total} questions`;
+
+      if (examMode && examSubmitted) {
+        scoreText.innerHTML = `<strong>Score: ${correctCount} / ${total}</strong> (${total ? Math.round((correctCount / total) * 100) : 0}%) in ${formatTime(secondsElapsed)}`;
+      } else {
+        scoreText.textContent = examMode ? "Exam in progress..." : "Study Mode (answers & explanations visible)";
+      }
+    }
+
+    function toggleOption(originalIndex, optionIndex, isMulti) {
+      if (examMode && examSubmitted) return;
+      if (!userAnswers[originalIndex]) userAnswers[originalIndex] = new Set();
+      const set = userAnswers[originalIndex];
+
+      if (isMulti) {
+        if (set.has(optionIndex)) set.delete(optionIndex);
+        else set.add(optionIndex);
+      } else {
+        set.clear();
+        set.add(optionIndex);
+      }
+      render();
+    }
+
+    function render() {
+      container.innerHTML = "";
+      examFooter.classList.toggle("show", examMode && !examSubmitted);
+
+      if (!filteredQuestions.length) {
+        container.innerHTML = `<div class="question-card">No questions match your filter.</div>`;
+        updateProgressAndScore();
+        return;
+      }
+
+      filteredQuestions.forEach(({ q, originalIndex }) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+
+        const expectedAnswers = new Set((q.answers || []).map(a => String(a).trim()));
+        const isMulti = expectedAnswers.size > 1;
+        const chosenSet = userAnswers[originalIndex] || new Set();
+        const showAnswers = !examMode || examSubmitted;
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+        header.innerHTML = `
+          <span><strong>Q${originalIndex + 1}</strong> · ${q.type || "MCQ"}${isMulti ? " (Multiple)" : ""}</span>
+          <span>${showAnswers ? `Answer: ${escapeHtml((q.answers || []).join(", ") || "—")}` : ""}</span>
+        `;
+        card.appendChild(header);
+
+        const desc = document.createElement("div");
+        desc.className = "q-desc";
+        desc.textContent = q.description || "";
+        card.appendChild(desc);
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+
+        (q.options || []).forEach(opt => {
+          const optIdx = String(opt.index);
+          const isSelected = chosenSet.has(optIdx);
+          const isCorrectOpt = expectedAnswers.has(optIdx);
+
+          const label = document.createElement("label");
+          label.className = "option";
+          if (isSelected) label.classList.add("selected");
+
+          if (showAnswers) {
+            if (isCorrectOpt) label.classList.add("correct");
+            else if (isSelected && !isCorrectOpt) label.classList.add("wrong");
+          }
+
+          const input = document.createElement("input");
+          input.type = isMulti ? "checkbox" : "radio";
+          input.name = `q_${originalIndex}`;
+          input.checked = isSelected;
+          input.disabled = examMode && examSubmitted;
+          input.addEventListener("change", () => toggleOption(originalIndex, optIdx, isMulti));
+
+          const text = document.createElement("span");
+          text.textContent = `${optIdx}. ${opt.value || ""}`;
+
+          label.append(input, text);
+          optionsDiv.appendChild(label);
+        });
+
+        card.appendChild(optionsDiv);
+
+        const explanations = (q.explanations || []).filter(Boolean);
+        if (explanations.length) {
+          const expDiv = document.createElement("div");
+          expDiv.className = `explanation ${showAnswers ? "show" : ""}`;
+          expDiv.innerHTML = `<strong>Explanation:</strong>\n${explanations.map(e => escapeHtml(e)).join("\n\n")}`;
+          card.appendChild(expDiv);
+        }
+
+        const tags = flattenTags(q);
+        if (tags.length) {
+          const tagsDiv = document.createElement("div");
+          tagsDiv.className = "tags";
+          tags.forEach(t => {
+            const span = document.createElement("span");
+            span.className = "tag";
+            span.textContent = t;
+            tagsDiv.appendChild(span);
+          });
+          card.appendChild(tagsDiv);
+        }
+
+        container.appendChild(card);
+      });
+
+      renderMath(container);
+      updateProgressAndScore();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    modeToggleBtn.addEventListener("click", () => {
+      examMode = !examMode;
+      examSubmitted = false;
+      userAnswers = {};
+      modeToggleBtn.textContent = `Exam Mode: ${examMode ? "ON" : "OFF"}`;
+      modeToggleBtn.classList.toggle("active-mode", examMode);
+      if (examMode) startTimer();
+      else {
+        stopTimer();
+        timerEl.classList.remove("show");
+      }
+      render();
+    });
+
+    submitExamBtn.addEventListener("click", () => {
+      examSubmitted = true;
+      stopTimer();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    resetBtn.addEventListener("click", () => {
+      userAnswers = {};
+      examSubmitted = false;
+      if (examMode) startTimer();
+      render();
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+    subjectFilter.addEventListener("change", applyFilters);
+
+    async function loadData() {
+      try {
+        const res = await fetch(DATA_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        allQuestions = Array.isArray(data.questions) ? data.questions : [];
+        filteredQuestions = allQuestions.map((q, originalIndex) => ({ q, originalIndex }));
+        populateSubjectFilter();
+        render();
+      } catch (err) {
+        statsText.textContent = "Failed to load questions";
+        container.innerHTML = `
+          <div class="alert">
+            <strong>Could not load <code>${DATA_URL}</code>:</strong> ${escapeHtml(err.message)}<br>
+            Make sure you run this HTML file through a local web server (e.g. <code>npx serve</code> or VS Code Live Server), not <code>file://</code>.
+          </div>
+        `;
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (allQuestions.length) renderMath(container);
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
