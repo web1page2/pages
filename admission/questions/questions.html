@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#f4f6fb" />
+        <title>Question Bank</title>
+        <script>
+            try {
+                if (localStorage.getItem("mcqTheme") === "dark") {
+                    document.documentElement.dataset.theme = "dark";
+                }
+            } catch (_) {}
+        </script>
+
+        <!-- KaTeX for LaTeX rendering -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+        />
+        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+        <script
+            defer
+            src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        ></script>
+
+        <style>
+            :root {
+                --bg: #f4f6fb;
+                --card: #ffffff;
+                --text: #1e293b;
+                --muted: #64748b;
+                --primary: #2563eb;
+                --primary-hover: #1d4ed8;
+                --border: #e2e8f0;
+                --correct-bg: #dcfce7;
+                --correct-border: #16a34a;
+                --wrong-bg: #fee2e2;
+                --wrong-border: #dc2626;
+                --tag-bg: #eef2ff;
+                --tag-text: #3730a3;
+            }
+
+            :root[data-theme="dark"] {
+                --bg: #0f172a;
+                --card: #1e293b;
+                --text: #e2e8f0;
+                --muted: #94a3b8;
+                --border: #334155;
+                --primary: #60a5fa;
+                --primary-hover: #3b82f6;
+                --correct-bg: #14532d;
+                --correct-border: #22c55e;
+                --wrong-bg: #7f1d1d;
+                --wrong-border: #ef4444;
+                --tag-bg: #312e81;
+                --tag-text: #c7d2fe;
+                color-scheme: dark;
+            }
+
+            :root:not([data-theme="dark"]) {
+                color-scheme: light;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    Segoe UI,
+                    Roboto,
+                    sans-serif;
+                background: var(--bg);
+                color: var(--text);
+                line-height: 1.5;
+                -webkit-tap-highlight-color: transparent;
+            }
+
+            header {
+                position: sticky;
+                top: 0;
+                z-index: 20;
+                background: var(--card);
+                border-bottom: 1px solid var(--border);
+                padding: 14px 20px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .brand h1 {
+                margin: 0;
+                font-size: 1.15rem;
+            }
+
+            .filter-button {
+                width: 38px;
+                height: 38px;
+                padding: 0;
+                font-size: 1.1rem;
+                line-height: 1;
+            }
+
+            .controls {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                align-items: center;
+            }
+
+            .filter-panel {
+                display: none;
+                width: 100%;
+                padding: 12px;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                background: var(--card);
+                gap: 10px;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+
+            .filter-panel.show {
+                display: flex;
+            }
+
+            .settings-wrap {
+                position: relative;
+            }
+
+            .settings-panel {
+                display: none;
+                position: absolute;
+                top: calc(100% + 8px);
+                right: 0;
+                z-index: 30;
+                width: min(280px, calc(100vw - 20px));
+                padding: 12px;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                background: var(--card);
+                box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+            }
+
+            .settings-panel.show {
+                display: grid;
+                gap: 10px;
+            }
+
+            .setting-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                min-height: 44px;
+            }
+
+            .setting-row select {
+                max-width: 150px;
+            }
+
+            .switch {
+                position: relative;
+                display: inline-block;
+                flex: 0 0 auto;
+                width: 46px;
+                height: 26px;
+            }
+
+            .switch input {
+                width: 1px;
+                height: 1px;
+                opacity: 0;
+            }
+
+            .switch-track {
+                position: absolute;
+                inset: 0;
+                border-radius: 999px;
+                background: #94a3b8;
+                cursor: pointer;
+                transition: background 0.2s;
+            }
+
+            .switch-track::after {
+                content: "";
+                position: absolute;
+                top: 3px;
+                left: 3px;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: #fff;
+                box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
+                transition: transform 0.2s;
+            }
+
+            .switch input:checked + .switch-track {
+                background: var(--primary);
+            }
+
+            .switch input:checked + .switch-track::after {
+                transform: translateX(20px);
+            }
+
+            .switch input:focus-visible + .switch-track {
+                outline: 3px solid rgba(37, 99, 235, 0.35);
+                outline-offset: 2px;
+            }
+
+            .tags-hidden .tags {
+                display: none;
+            }
+
+            select,
+            input[type="search"],
+            button {
+                font: inherit;
+                padding: 8px 12px;
+                border-radius: 8px;
+                border: 1px solid var(--border);
+                background: var(--card);
+                color: var(--text);
+            }
+
+            button {
+                cursor: pointer;
+                font-weight: 600;
+                transition:
+                    background 0.15s,
+                    opacity 0.15s;
+            }
+
+            button.primary {
+                background: var(--primary);
+                color: #fff;
+                border-color: var(--primary);
+            }
+
+            button.primary:hover {
+                background: var(--primary-hover);
+            }
+
+            button.active-mode {
+                background: var(--text);
+                color: var(--card);
+                border-color: var(--text);
+            }
+
+            :root[data-theme="dark"] button.active-mode {
+                background: #e2e8f0;
+                color: #0f172a;
+                border-color: #e2e8f0;
+            }
+
+            main {
+                max-width: 960px;
+                margin: 24px auto;
+                padding: 0 16px 60px;
+            }
+
+            .summary-bar {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 16px 20px;
+                margin-bottom: 20px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 16px;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .question-card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 20px;
+                margin-bottom: 16px;
+                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+            }
+
+            .q-header {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                margin-bottom: 10px;
+                font-size: 0.9rem;
+                color: var(--muted);
+            }
+
+            .q-desc {
+                font-size: 1.05rem;
+                font-weight: 600;
+                margin-bottom: 14px;
+                white-space: pre-wrap;
+            }
+
+            .options {
+                display: grid;
+                gap: 8px;
+            }
+
+            .option {
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                padding: 10px 14px;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                cursor: pointer;
+                transition:
+                    background 0.12s,
+                    border-color 0.12s;
+            }
+
+            .option:hover {
+                background: var(--bg);
+            }
+
+            .option input {
+                margin-top: 3px;
+            }
+
+            .option.selected {
+                border-color: var(--primary);
+                background: color-mix(in srgb, var(--primary) 16%, var(--card));
+            }
+
+            .option.correct {
+                border-color: var(--correct-border);
+                background: var(--correct-bg);
+            }
+
+            .option.wrong {
+                border-color: var(--wrong-border);
+                background: var(--wrong-bg);
+            }
+
+            .explanation {
+                margin-top: 14px;
+                padding: 12px 14px;
+                border-radius: 8px;
+                background: var(--bg);
+                border-left: 4px solid var(--primary);
+                font-size: 0.94rem;
+                white-space: pre-wrap;
+                display: none;
+            }
+
+            .explanation.show {
+                display: block;
+            }
+
+            .tags {
+                margin-top: 14px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .tag {
+                font-size: 0.78rem;
+                padding: 3px 8px;
+                border-radius: 999px;
+                background: var(--tag-bg);
+                color: var(--tag-text);
+            }
+
+            .pagination {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                margin: 20px 0;
+            }
+
+            .pagination button:disabled {
+                cursor: not-allowed;
+                opacity: 0.5;
+            }
+
+            .pagination-info {
+                min-width: 130px;
+                text-align: center;
+                font-weight: 600;
+            }
+
+            .page-select {
+                min-width: 64px;
+                min-height: 36px;
+                padding: 6px 8px;
+            }
+
+            .alert {
+                background: var(--card);
+                border: 1px solid var(--wrong-border);
+                color: var(--wrong-border);
+                padding: 16px;
+                border-radius: 12px;
+            }
+
+            .katex-display {
+                margin: 0.5em 0;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+
+            @media (max-width: 768px) {
+                header {
+                    position: sticky;
+                    padding: 8px 10px;
+                    padding-top: max(8px, env(safe-area-inset-top));
+                    gap: 6px;
+                    align-items: center;
+                }
+
+                .brand {
+                    flex: 1 1 auto;
+                    gap: 8px;
+                    min-width: 0;
+                }
+
+                .brand h1 {
+                    font-size: 1rem;
+                    white-space: nowrap;
+                }
+
+                .filter-button {
+                    width: 44px;
+                    height: 44px;
+                    flex: 0 0 44px;
+                }
+
+                .controls {
+                    gap: 6px;
+                    margin-left: auto;
+                }
+
+                .controls button,
+                .filter-panel select,
+                .filter-panel input[type="search"] {
+                    min-height: 44px;
+                }
+
+                .filter-panel {
+                    max-height: 65vh;
+                    overflow-y: auto;
+                    overscroll-behavior: contain;
+                    padding: 10px;
+                    gap: 8px;
+                    order: 3;
+                }
+
+                .filter-panel select,
+                .filter-panel input[type="search"] {
+                    width: 100%;
+                    font-size: 16px;
+                }
+
+                main {
+                    margin: 12px auto;
+                    padding: 0 10px calc(40px + env(safe-area-inset-bottom));
+                }
+
+                .summary-bar {
+                    padding: 12px;
+                    gap: 8px;
+                }
+
+                .question-card {
+                    padding: 14px;
+                    border-radius: 10px;
+                    scroll-margin-top: 90px;
+                }
+
+                .q-header {
+                    flex-direction: column;
+                    gap: 4px;
+                }
+
+                .option {
+                    min-height: 44px;
+                    padding: 10px 12px;
+                    touch-action: manipulation;
+                }
+
+                .pagination {
+                    gap: 6px;
+                    width: 100%;
+                }
+
+                .pagination button {
+                    min-height: 44px;
+                    flex: 1;
+                }
+
+                .pagination-info {
+                    min-width: 118px;
+                    font-size: 0.9rem;
+                }
+
+                .page-select {
+                    min-height: 44px;
+                    font-size: 16px;
+                }
+            }
+
+            @media (max-width: 420px) {
+                header {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) auto;
+                }
+
+                .brand {
+                    grid-column: 1;
+                }
+
+                .controls {
+                    grid-column: 2;
+                    flex-wrap: nowrap;
+                }
+
+                .controls #resetBtn {
+                    max-width: 44px;
+                    min-width: 44px;
+                    overflow: hidden;
+                    color: transparent;
+                    position: relative;
+                }
+
+                .controls #resetBtn::after {
+                    position: absolute;
+                    inset: 0;
+                    display: grid;
+                    place-items: center;
+                    color: var(--text);
+                    font-size: 1.1rem;
+                }
+
+                .controls #resetBtn::after {
+                    content: "↻";
+                }
+
+                .controls #modeToggleBtn {
+                    min-width: 58px;
+                    max-width: 58px;
+                    padding-inline: 5px;
+                    font-size: 0.72rem;
+                    line-height: 1.05;
+                }
+
+                .filter-panel {
+                    grid-column: 1 / -1;
+                }
+
+                .summary-bar {
+                    align-items: flex-start;
+                    flex-direction: column;
+                }
+
+                .pagination button {
+                    padding-inline: 8px;
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="brand">
+                <h1>Question Bank</h1>
+            </div>
+            <div class="controls">
+                <button
+                    id="filterToggleBtn"
+                    class="filter-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="filterPanel"
+                    title="Show filters"
+                    aria-label="Show filters"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path d="M3 5h18l-7 8v5l-4 2v-7L3 5z" fill="currentColor" />
+                    </svg>
+                </button>
+                <div class="settings-wrap">
+                    <button
+                        id="settingsToggleBtn"
+                        class="filter-button"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="settingsPanel"
+                        title="Settings"
+                        aria-label="Settings"
+                    >
+                        ⚙
+                    </button>
+                    <div id="settingsPanel" class="settings-panel">
+                        <div class="setting-row">
+                            <label for="tagsSetting">Show Tags</label>
+                            <label class="switch">
+                                <input id="tagsSetting" type="checkbox" aria-label="Show tags" />
+                                <span class="switch-track"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label for="themeSetting">Dark Theme</label>
+                            <label class="switch">
+                                <input id="themeSetting" type="checkbox" aria-label="Dark theme" />
+                                <span class="switch-track"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label for="solutionSetting">Show Answer</label>
+                            <label class="switch">
+                                <input
+                                    id="solutionSetting"
+                                    type="checkbox"
+                                    aria-label="Show answer"
+                                />
+                                <span class="switch-track"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <label for="explanationSetting">Show Explanation</label>
+                            <label class="switch">
+                                <input
+                                    id="explanationSetting"
+                                    type="checkbox"
+                                    aria-label="Show explanation"
+                                />
+                                <span class="switch-track"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="filterPanel" class="filter-panel">
+                <input type="search" id="searchInput" placeholder="Search questions or tags..." />
+                <select id="universityFilter">
+                    <option value="">All Universities</option>
+                </select>
+                <select id="yearFilter" aria-label="Year">
+                    <option value="">All Years</option>
+                </select>
+                <select id="subjectFilter">
+                    <option value="">All Subjects</option>
+                </select>
+                <select id="chapterFilter" aria-label="Chapter">
+                    <option value="">All Chapters</option>
+                </select>
+                <select id="topicFilter" aria-label="Topic">
+                    <option value="">All Topics</option>
+                </select>
+            </div>
+        </header>
+
+        <main>
+            <div class="summary-bar">
+                <div id="statsText">Loading questions...</div>
+                <div id="scoreText"></div>
+            </div>
+
+            <div id="questionsContainer"></div>
+            <nav id="pagination" class="pagination" aria-label="Question pages">
+                <button id="previousPageBtn" type="button">Previous</button>
+                <span class="pagination-info">
+                    Page
+                    <select id="pageSelect" class="page-select" aria-label="Choose page"></select>
+                    <span id="pageCount"></span>
+                </span>
+                <button id="nextPageBtn" type="button">Next</button>
+            </nav>
+        </main>
+
+        <script>
+            const DATA_URL = "questions.json";
+
+            let allQuestions = [];
+            let filteredQuestions = [];
+            const QUESTIONS_PER_PAGE = 25;
+            let currentPage = 1;
+            let userAnswers = {}; // { [qIndex]: Set<string> }
+
+            const container = document.getElementById("questionsContainer");
+            const searchInput = document.getElementById("searchInput");
+            const universityFilter = document.getElementById("universityFilter");
+            const yearFilter = document.getElementById("yearFilter");
+            const subjectFilter = document.getElementById("subjectFilter");
+            const chapterFilter = document.getElementById("chapterFilter");
+            const topicFilter = document.getElementById("topicFilter");
+            const filterToggleBtn = document.getElementById("filterToggleBtn");
+            const filterPanel = document.getElementById("filterPanel");
+            const settingsToggleBtn = document.getElementById("settingsToggleBtn");
+            const settingsPanel = document.getElementById("settingsPanel");
+            const tagsSetting = document.getElementById("tagsSetting");
+            const themeSetting = document.getElementById("themeSetting");
+            const solutionSetting = document.getElementById("solutionSetting");
+            const explanationSetting = document.getElementById("explanationSetting");
+            const statsText = document.getElementById("statsText");
+            const scoreText = document.getElementById("scoreText");
+            const pagination = document.getElementById("pagination");
+            const previousPageBtn = document.getElementById("previousPageBtn");
+            const nextPageBtn = document.getElementById("nextPageBtn");
+            const pageSelect = document.getElementById("pageSelect");
+            const pageCount = document.getElementById("pageCount");
+
+            function renderMath(el) {
+                if (typeof window.renderMathInElement === "function") {
+                    window.renderMathInElement(el, {
+                        delimiters: [
+                            { left: "$$", right: "$$", display: true },
+                            { left: "\\[", right: "\\]", display: true },
+                            { left: "$", right: "$", display: false },
+                            { left: "\\(", right: "\\)", display: false },
+                        ],
+                        throwOnError: false,
+                        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+                    });
+                }
+            }
+
+            function getSubjects(q) {
+                return (q.tags?.subjects || []).map((s) => s.name).filter(Boolean);
+            }
+
+            function getUniversities(q) {
+                return (q.tags?.universities || []).map((u) => u.name).filter(Boolean);
+            }
+
+            function getYears(q, universityName = "") {
+                return (q.tags?.universities || [])
+                    .filter((u) => !universityName || u.name === universityName)
+                    .flatMap((u) => u.years || [])
+                    .filter(Boolean);
+            }
+
+            function getChapters(q, subjectName = "") {
+                return (q.tags?.subjects || [])
+                    .filter((s) => !subjectName || s.name === subjectName)
+                    .flatMap((s) => s.chapters || [])
+                    .map((c) => c.name)
+                    .filter(Boolean);
+            }
+
+            function getTopics(q, subjectName = "", chapterName = "") {
+                return (q.tags?.subjects || [])
+                    .filter((s) => !subjectName || s.name === subjectName)
+                    .flatMap((s) => s.chapters || [])
+                    .filter((c) => !chapterName || c.name === chapterName)
+                    .flatMap((c) => c.topics || [])
+                    .filter(Boolean);
+            }
+
+            function flattenTags(q) {
+                const tags = [];
+                (q.tags?.universities || []).forEach((u) => {
+                    if (u.name) {
+                        const yrs = (u.years || []).filter(Boolean).join(", ");
+                        tags.push(yrs ? `${u.name} (${yrs})` : u.name);
+                    }
+                });
+                (q.tags?.subjects || []).forEach((s) => {
+                    if (s.name) tags.push(s.paper ? `${s.name} - ${s.paper}` : s.name);
+                    (s.chapters || []).forEach((c) => {
+                        if (c.name) tags.push(c.name);
+                        (c.topics || []).forEach((t) => {
+                            if (t) tags.push(t);
+                        });
+                    });
+                });
+                return tags;
+            }
+
+            function populateSubjectFilter() {
+                const set = new Set();
+                allQuestions.forEach((q) => getSubjects(q).forEach((name) => set.add(name)));
+                const current = subjectFilter.value;
+                subjectFilter.innerHTML = '<option value="">All Subjects</option>';
+                [...set].sort().forEach((name) => {
+                    const opt = document.createElement("option");
+                    opt.value = name;
+                    opt.textContent = name;
+                    subjectFilter.appendChild(opt);
+                });
+                subjectFilter.value = current;
+                populateChapterFilter();
+                populateTopicFilter();
+            }
+
+            function populateUniversityFilter() {
+                const set = new Set();
+                allQuestions.forEach((q) => getUniversities(q).forEach((name) => set.add(name)));
+                const current = universityFilter.value;
+                universityFilter.innerHTML = '<option value="">All Universities</option>';
+                [...set].sort().forEach((name) => {
+                    const opt = document.createElement("option");
+                    opt.value = name;
+                    opt.textContent = name;
+                    universityFilter.appendChild(opt);
+                });
+                universityFilter.value = set.has(current) ? current : "";
+                populateYearFilter();
+            }
+
+            function populateYearFilter() {
+                const set = new Set();
+                allQuestions.forEach((q) =>
+                    getYears(q, universityFilter.value).forEach((name) => set.add(name)),
+                );
+                const current = yearFilter.value;
+                yearFilter.innerHTML = '<option value="">All Years</option>';
+                [...set].sort().forEach((name) => {
+                    const opt = document.createElement("option");
+                    opt.value = name;
+                    opt.textContent = name;
+                    yearFilter.appendChild(opt);
+                });
+                yearFilter.value = set.has(current) ? current : "";
+            }
+
+            function populateChapterFilter() {
+                const set = new Set();
+                allQuestions.forEach((q) =>
+                    getChapters(q, subjectFilter.value).forEach((name) => set.add(name)),
+                );
+                const current = chapterFilter.value;
+                chapterFilter.innerHTML = '<option value="">All Chapters</option>';
+                [...set].sort().forEach((name) => {
+                    const opt = document.createElement("option");
+                    opt.value = name;
+                    opt.textContent = name;
+                    chapterFilter.appendChild(opt);
+                });
+                chapterFilter.value = set.has(current) ? current : "";
+                populateTopicFilter();
+            }
+
+            function populateTopicFilter() {
+                const set = new Set();
+                allQuestions.forEach((q) =>
+                    getTopics(q, subjectFilter.value, chapterFilter.value).forEach((name) =>
+                        set.add(name),
+                    ),
+                );
+                const current = topicFilter.value;
+                topicFilter.innerHTML = '<option value="">All Topics</option>';
+                [...set].sort().forEach((name) => {
+                    const opt = document.createElement("option");
+                    opt.value = name;
+                    opt.textContent = name;
+                    topicFilter.appendChild(opt);
+                });
+                topicFilter.value = set.has(current) ? current : "";
+            }
+
+            function applyFilters() {
+                currentPage = 1;
+                const query = searchInput.value.trim().toLowerCase();
+                const university = universityFilter.value;
+                const year = yearFilter.value;
+                const subj = subjectFilter.value;
+                const chapter = chapterFilter.value;
+                const topic = topicFilter.value;
+
+                filteredQuestions = allQuestions
+                    .map((q, originalIndex) => ({ q, originalIndex }))
+                    .filter(({ q }) => {
+                        const matchesUniversity =
+                            !university || getUniversities(q).includes(university);
+                        if (!matchesUniversity) return false;
+                        const matchesYear = !year || getYears(q, university).includes(year);
+                        if (!matchesYear) return false;
+                        const matchesSubject = !subj || getSubjects(q).includes(subj);
+                        if (!matchesSubject) return false;
+                        const matchesChapter = !chapter || getChapters(q, subj).includes(chapter);
+                        if (!matchesChapter) return false;
+                        const matchesTopic = !topic || getTopics(q, subj, chapter).includes(topic);
+                        if (!matchesTopic) return false;
+                        if (!query) return true;
+                        const optionText = (q.options || []).map((o) =>
+                            typeof o === "string" ? o : o.value || "",
+                        );
+                        const haystack = [q.description || "", ...optionText, ...flattenTags(q)]
+                            .join(" ")
+                            .toLowerCase();
+                        return haystack.includes(query);
+                    });
+
+                render();
+            }
+
+            function updateProgressAndScore() {
+                statsText.textContent = `Showing ${filteredQuestions.length} of ${allQuestions.length} questions`;
+                scoreText.textContent = "Study Mode";
+            }
+
+            function toggleOption(originalIndex, optionIndex, isMulti) {
+                if (!userAnswers[originalIndex]) userAnswers[originalIndex] = new Set();
+                const set = userAnswers[originalIndex];
+
+                if (isMulti) {
+                    if (set.has(optionIndex)) set.delete(optionIndex);
+                    else set.add(optionIndex);
+                } else {
+                    set.clear();
+                    set.add(optionIndex);
+                }
+                updateProgressAndScore();
+            }
+
+            function updateOptionClasses(originalIndex) {
+                const question = allQuestions[originalIndex];
+                if (!question) return;
+                const expectedAnswers = new Set(
+                    (question.answers || []).map((a) => String(a).trim()),
+                );
+                const showAnswers = solutionSetting.checked;
+                const inputs = container.querySelectorAll(`input[name="q_${originalIndex}"]`);
+
+                inputs.forEach((input) => {
+                    const label = input.closest(".option");
+                    if (!label) return;
+                    const optionIndex = input.dataset.optionIndex;
+                    const isSelected = input.checked;
+                    label.classList.toggle("selected", isSelected);
+                    label.classList.remove("correct", "wrong");
+
+                    if (showAnswers) {
+                        if (expectedAnswers.has(optionIndex)) label.classList.add("correct");
+                        else if (isSelected && !expectedAnswers.has(optionIndex))
+                            label.classList.add("wrong");
+                    }
+                });
+            }
+
+            function render() {
+                container.innerHTML = "";
+
+                if (!filteredQuestions.length) {
+                    container.innerHTML = `<div class="question-card">No questions match your filter.</div>`;
+                    pagination.hidden = true;
+                    updateProgressAndScore();
+                    return;
+                }
+
+                pagination.hidden = false;
+                const totalPages = Math.ceil(filteredQuestions.length / QUESTIONS_PER_PAGE);
+                currentPage = Math.min(Math.max(currentPage, 1), totalPages);
+                const startIndex = (currentPage - 1) * QUESTIONS_PER_PAGE;
+                const pageQuestions = filteredQuestions.slice(
+                    startIndex,
+                    startIndex + QUESTIONS_PER_PAGE,
+                );
+
+                pageQuestions.forEach(({ q, originalIndex }, pageQuestionIndex) => {
+                    const card = document.createElement("article");
+                    card.className = "question-card";
+                    const displayQuestionNumber = startIndex + pageQuestionIndex + 1;
+
+                    const expectedAnswers = new Set((q.answers || []).map((a) => String(a).trim()));
+                    const isMulti = expectedAnswers.size > 1;
+                    const chosenSet = userAnswers[originalIndex] || new Set();
+                    const showAnswers = solutionSetting.checked;
+                    const hasOptions = (q.options || []).length > 0;
+
+                    const header = document.createElement("div");
+                    header.className = "q-header";
+                    header.innerHTML = `
+          <span><strong>Q${displayQuestionNumber}</strong> · ${q.type || "MCQ"}${isMulti ? " (Multiple)" : ""}</span>
+          <span>${showAnswers && hasOptions ? `Answer: ${escapeHtml((q.answers || []).join(", ") || "—")}` : ""}</span>
+        `;
+                    card.appendChild(header);
+
+                    const desc = document.createElement("div");
+                    desc.className = "q-desc";
+                    desc.textContent = q.description || "";
+                    card.appendChild(desc);
+
+                    const optionsDiv = document.createElement("div");
+                    optionsDiv.className = "options";
+
+                    (q.options || []).forEach((opt, optionPosition) => {
+                        const optIdx =
+                            typeof opt === "object"
+                                ? String(opt.index)
+                                : String.fromCharCode(65 + optionPosition);
+                        const isSelected = chosenSet.has(optIdx);
+                        const isCorrectOpt = expectedAnswers.has(optIdx);
+
+                        const label = document.createElement("label");
+                        label.className = "option";
+                        if (isSelected) label.classList.add("selected");
+
+                        if (showAnswers) {
+                            if (isCorrectOpt) label.classList.add("correct");
+                            else if (isSelected && !isCorrectOpt) label.classList.add("wrong");
+                        }
+
+                        const input = document.createElement("input");
+                        input.type = isMulti ? "checkbox" : "radio";
+                        input.name = `q_${originalIndex}`;
+                        input.checked = isSelected;
+                        input.disabled = false;
+                        input.dataset.optionIndex = optIdx;
+                        input.addEventListener("change", () => {
+                            toggleOption(originalIndex, optIdx, isMulti);
+                            updateOptionClasses(originalIndex);
+                        });
+
+                        const text = document.createElement("span");
+                        text.textContent =
+                            typeof opt === "object"
+                                ? `${optIdx}. ${opt.value || ""}`
+                                : `${optIdx}. ${opt || ""}`;
+
+                        label.append(input, text);
+                        optionsDiv.appendChild(label);
+                    });
+
+                    if (hasOptions) card.appendChild(optionsDiv);
+
+                    if (!hasOptions && String(q.type).toLowerCase() === "written") {
+                        const writtenAnswer = document.createElement("div");
+                        writtenAnswer.className = `explanation ${showAnswers ? "show" : ""}`;
+                        writtenAnswer.innerHTML = `<strong>Answer:</strong>\n${escapeHtml(q.answer || "—")}`;
+                        card.appendChild(writtenAnswer);
+
+                        if (explanationSetting.checked && q.solution) {
+                            const solutionDiv = document.createElement("div");
+                            solutionDiv.className = "explanation solution-content show";
+                            solutionDiv.innerHTML = `<strong>Solution:</strong>\n${escapeHtml(q.solution)}`;
+                            card.appendChild(solutionDiv);
+                        }
+                    }
+
+                    const explanations = [
+                        ...new Set([
+                            ...(q.explanations || []).filter(Boolean),
+                            ...(typeof q.explanation === "string" && q.explanation
+                                ? [q.explanation]
+                                : []),
+                        ]),
+                    ];
+                    if (explanationSetting.checked && explanations.length) {
+                        const expDiv = document.createElement("div");
+                        expDiv.className = "explanation explanation-content show";
+                        expDiv.innerHTML = `<strong>Explanation:</strong>\n${explanations.map((e) => escapeHtml(e)).join("\n\n")}`;
+                        card.appendChild(expDiv);
+                    }
+
+                    const tags = flattenTags(q);
+                    if (tags.length) {
+                        const tagsDiv = document.createElement("div");
+                        tagsDiv.className = "tags";
+                        tags.forEach((t) => {
+                            const span = document.createElement("span");
+                            span.className = "tag";
+                            span.textContent = t;
+                            tagsDiv.appendChild(span);
+                        });
+                        card.appendChild(tagsDiv);
+                    }
+
+                    container.appendChild(card);
+                });
+
+                pageSelect.innerHTML = "";
+                for (let page = 1; page <= totalPages; page++) {
+                    const option = document.createElement("option");
+                    option.value = String(page);
+                    option.textContent = String(page);
+                    pageSelect.appendChild(option);
+                }
+                pageSelect.value = String(currentPage);
+                pageCount.textContent = `of ${totalPages}`;
+                previousPageBtn.disabled = currentPage <= 1;
+                nextPageBtn.disabled = currentPage >= totalPages;
+                renderMath(container);
+                updateProgressAndScore();
+            }
+
+            function changePage(offset) {
+                const totalPages = Math.ceil(filteredQuestions.length / QUESTIONS_PER_PAGE);
+                const nextPage = Math.min(Math.max(currentPage + offset, 1), totalPages);
+                if (nextPage === currentPage) return;
+                currentPage = nextPage;
+                render();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replaceAll("&", "&amp;")
+                    .replaceAll("<", "&lt;")
+                    .replaceAll(">", "&gt;")
+                    .replaceAll('"', "&quot;");
+            }
+
+            filterToggleBtn.addEventListener("click", () => {
+                const isOpen = filterPanel.classList.toggle("show");
+                filterToggleBtn.setAttribute("aria-expanded", String(isOpen));
+                filterToggleBtn.title = isOpen ? "Hide filters" : "Show filters";
+                filterToggleBtn.setAttribute(
+                    "aria-label",
+                    isOpen ? "Hide filters" : "Show filters",
+                );
+            });
+
+            settingsToggleBtn.addEventListener("click", () => {
+                const isOpen = settingsPanel.classList.toggle("show");
+                settingsToggleBtn.setAttribute("aria-expanded", String(isOpen));
+            });
+
+            tagsSetting.addEventListener("change", () => {
+                document.body.classList.toggle("tags-hidden", !tagsSetting.checked);
+                localStorage.setItem("mcqHideTags", String(!tagsSetting.checked));
+            });
+
+            themeSetting.addEventListener("change", () => {
+                applyTheme(themeSetting.checked ? "dark" : "light");
+            });
+
+            solutionSetting.addEventListener("change", () => {
+                localStorage.setItem("mcqShowSolution", solutionSetting.checked ? "show" : "hide");
+                render();
+            });
+
+            explanationSetting.addEventListener("change", () => {
+                localStorage.setItem(
+                    "mcqShowExplanation",
+                    explanationSetting.checked ? "show" : "hide",
+                );
+                render();
+            });
+
+            function applyTheme(theme) {
+                document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+                themeSetting.checked = theme === "dark";
+                localStorage.setItem("mcqTheme", theme === "dark" ? "dark" : "light");
+                document
+                    .querySelector('meta[name="theme-color"]')
+                    .setAttribute("content", theme === "dark" ? "#0f172a" : "#f4f6fb");
+            }
+
+            function loadSettings() {
+                tagsSetting.checked = localStorage.getItem("mcqHideTags") !== "true";
+                document.body.classList.toggle("tags-hidden", !tagsSetting.checked);
+
+                solutionSetting.checked = localStorage.getItem("mcqShowSolution") !== "hide";
+                explanationSetting.checked = localStorage.getItem("mcqShowExplanation") !== "hide";
+
+                const savedTheme = localStorage.getItem("mcqTheme");
+                applyTheme(savedTheme === "dark" ? "dark" : "light");
+            }
+
+            document.addEventListener("click", (event) => {
+                if (
+                    !settingsPanel.contains(event.target) &&
+                    !settingsToggleBtn.contains(event.target)
+                ) {
+                    settingsPanel.classList.remove("show");
+                    settingsToggleBtn.setAttribute("aria-expanded", "false");
+                }
+            });
+
+            previousPageBtn.addEventListener("click", () => changePage(-1));
+            nextPageBtn.addEventListener("click", () => changePage(1));
+            pageSelect.addEventListener("change", () => {
+                currentPage = Number(pageSelect.value);
+                render();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+
+            searchInput.addEventListener("input", applyFilters);
+            universityFilter.addEventListener("change", () => {
+                populateYearFilter();
+                applyFilters();
+            });
+            yearFilter.addEventListener("change", applyFilters);
+            subjectFilter.addEventListener("change", () => {
+                populateChapterFilter();
+                applyFilters();
+            });
+            chapterFilter.addEventListener("change", () => {
+                populateTopicFilter();
+                applyFilters();
+            });
+            topicFilter.addEventListener("change", applyFilters);
+
+            async function loadData() {
+                try {
+                    const res = await fetch(DATA_URL, { cache: "no-store" });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    allQuestions = (Array.isArray(data.questions) ? data.questions : []).map(
+                        normalizeQuestion,
+                    );
+                    filteredQuestions = allQuestions.map((q, originalIndex) => ({
+                        q,
+                        originalIndex,
+                    }));
+                    currentPage = 1;
+                    populateSubjectFilter();
+                    populateUniversityFilter();
+                    render();
+                } catch (err) {
+                    statsText.textContent = "Failed to load questions";
+                    container.innerHTML = `
+          <div class="alert">
+            <strong>Could not load questions.</strong><br>
+          </div>
+        `;
+                }
+            }
+
+            function normalizeQuestion(q) {
+                const normalized = { ...q };
+
+                if (typeof normalized.explanation === "string" && normalized.explanation) {
+                    normalized.explanations = [normalized.explanation];
+                }
+
+                if (Array.isArray(normalized.options) && normalized.options.length) {
+                    const hasObjectOptions = normalized.options.every(
+                        (opt) => opt && typeof opt === "object",
+                    );
+                    normalized.options = normalized.options.map((opt, index) =>
+                        hasObjectOptions
+                            ? opt
+                            : { index: String.fromCharCode(65 + index), value: String(opt ?? "") },
+                    );
+
+                    normalized.answers = (normalized.answers || []).map((answer) => {
+                        if (typeof answer === "number") {
+                            return String.fromCharCode(65 + answer);
+                        }
+                        const text = String(answer).trim();
+                        return /^\d+$/.test(text) ? String.fromCharCode(65 + Number(text)) : text;
+                    });
+                }
+
+                return normalized;
+            }
+
+            window.addEventListener("DOMContentLoaded", () => {
+                if (allQuestions.length) renderMath(container);
+            });
+
+            loadSettings();
+            loadData();
+        </script>
+    </body>
+</html>
