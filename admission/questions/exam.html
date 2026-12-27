@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam</title>
+  <script>
+    try {
+      if (localStorage.getItem("mcqTheme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root { --bg:#f4f6fb; --card:#fff; --text:#1e293b; --muted:#64748b; --primary:#2563eb; --border:#e2e8f0; --correct:#16a34a; --wrong:#dc2626; }
+    :root[data-theme="dark"] { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --primary:#60a5fa; --border:#334155; color-scheme:dark; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,sans-serif; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+    header h1 { margin:0; font-size:1.15rem; }
+    .header-actions { display:flex; align-items:center; gap:8px; }
+    .settings-wrap { position:relative; }
+    .settings-button { width:42px; height:42px; padding:0; }
+    .settings-panel { display:none; position:absolute; right:0; top:calc(100% + 8px); width:min(260px,calc(100vw - 32px)); padding:12px; background:var(--card); border:1px solid var(--border); border-radius:10px; box-shadow:0 10px 30px rgba(15,23,42,.18); }
+    .settings-panel.show { display:grid; gap:10px; }
+    .setting-row { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; }
+    .switch { position:relative; display:inline-block; width:46px; height:26px; }
+    .switch input { position:absolute; opacity:0; width:1px; height:1px; }
+    .switch-track { position:absolute; inset:0; border-radius:999px; background:#94a3b8; cursor:pointer; }
+    .switch-track::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:transform .2s; }
+    .switch input:checked + .switch-track { background:var(--primary); }
+    .switch input:checked + .switch-track::after { transform:translateX(20px); }
+    .switch input:focus-visible + .switch-track { outline:3px solid color-mix(in srgb,var(--primary) 35%,transparent); outline-offset:2px; }
+    main { max-width:960px; margin:24px auto; padding:0 16px 80px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; }
+    .menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:620px; margin:30px auto; }
+    .menu button { min-height:120px; font-size:1.15rem; }
+    button, input, select { font:inherit; }
+    button { border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--text); padding:9px 14px; cursor:pointer; font-weight:650; }
+    button.primary { background:var(--primary); color:white; border-color:var(--primary); }
+    .hidden { display:none !important; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    label { display:grid; gap:5px; font-weight:650; }
+    input, select { width:100%; min-height:42px; border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--text); padding:8px 10px; }
+    .checkbox-row { grid-template-columns:auto 1fr; align-items:center; }
+    .checkbox-row input { width:auto; min-height:auto; }
+    .actions { display:flex; gap:10px; justify-content:flex-end; margin-top:16px; }
+    .question { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:12px; }
+    .q-desc { font-size:1.05rem; margin:10px 0 14px; }
+    .options { display:grid; gap:8px; }
+    .option { display:flex !important; grid-template-columns:none; gap:10px; align-items:flex-start; padding:10px; border:1px solid var(--border); border-radius:8px; font-weight:400; cursor:pointer; }
+    .option input { width:auto; min-height:auto; margin-top:4px; }
+    .option.correct { border-color:var(--correct); background:color-mix(in srgb,var(--correct) 12%,var(--card)); }
+    .option.wrong { border-color:var(--wrong); background:color-mix(in srgb,var(--wrong) 12%,var(--card)); }
+    .exam-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+    .timer { font-variant-numeric:tabular-nums; font-weight:800; padding:8px 12px; border-radius:8px; background:var(--card); border:1px solid var(--border); }
+    .modal { position:fixed; inset:0; display:none; place-items:center; background:rgba(15,23,42,.55); padding:20px; z-index:30; }
+    .modal.show { display:grid; }
+    .modal-card { width:min(720px,100%); max-height:85vh; overflow:auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin:12px 0; }
+    .summary div { border:1px solid var(--border); border-radius:8px; padding:10px; }
+    .history-item { border-bottom:1px solid var(--border); padding:10px 0; }
+    @media(max-width:650px){ .menu,.form-grid{grid-template-columns:1fr;} header{align-items:flex-start;} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Exam</h1>
+    <div class="header-actions">
+      <a href="index.html" style="color:inherit">Home</a>
+      <div class="settings-wrap">
+        <button id="settingsToggle" class="settings-button" type="button" aria-expanded="false" aria-controls="settingsPanel" title="Settings" aria-label="Settings">⚙</button>
+        <div id="settingsPanel" class="settings-panel">
+          <div class="setting-row">
+            <label for="themeSetting">Dark Theme</label>
+            <label class="switch">
+              <input id="themeSetting" type="checkbox" aria-label="Dark theme">
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="menuScreen">
+      <div class="menu">
+        <button id="startExamMenu" class="primary" type="button">Start Exam</button>
+        <button id="historyMenu" type="button">Exam History</button>
+      </div>
+    </section>
+
+    <section id="setupScreen" class="hidden">
+      <div class="card">
+        <h2>Exam Setup</h2>
+        <div class="form-grid">
+          <label>University<select id="universityFilter"><option value="">All Universities</option></select></label>
+          <label>Year<select id="yearFilter"><option value="">All Years</option></select></label>
+          <label>Subject<select id="subjectFilter"><option value="">All Subjects</option></select></label>
+          <label>Paper<select id="paperFilter"><option value="">All Papers</option></select></label>
+          <label>Chapter<select id="chapterFilter"><option value="">All Chapters</option></select></label>
+          <label>Topic<select id="topicFilter"><option value="">All Topics</option></select></label>
+          <label>Number of questions<input id="questionCount" type="number" min="1" value="25"><small id="availableCount">Available: 0 questions</small></label>
+          <label class="checkbox-row"><input id="allQuestions" type="checkbox"> Use all available questions</label>
+          <label>Time (minutes)<input id="timeMinutes" type="number" min="1" value="30"></label>
+        </div>
+        <div class="actions">
+          <button id="backFromSetup" type="button">Back</button>
+          <button id="beginExam" class="primary" type="button">Begin Exam</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="examScreen" class="hidden">
+      <div class="exam-bar">
+        <strong id="examProgress">0 / 0 answered</strong>
+        <span id="timer" class="timer">00:00</span>
+        <button id="submitExam" class="primary" type="button">Submit Exam</button>
+      </div>
+      <div id="examQuestions"></div>
+    </section>
+  </main>
+
+  <div id="historyModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Exam History</h2>
+      <div id="historyList"></div>
+      <button id="closeHistory" type="button">Close</button>
+    </div>
+  </div>
+  <div id="resultsModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Exam Results</h2>
+      <div id="resultsContent"></div>
+      <button id="closeResults" type="button">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const DATA_URL = "questions.json";
+    let questions = [];
+    let examQuestions = [];
+    let answers = {};
+    let timer = null;
+    let remainingSeconds = 0;
+
+    const menuScreen = document.getElementById("menuScreen");
+    const setupScreen = document.getElementById("setupScreen");
+    const examScreen = document.getElementById("examScreen");
+
+    function showOnly(screen) {
+      [menuScreen, setupScreen, examScreen].forEach(el => el.classList.toggle("hidden", el !== screen));
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+      document.getElementById("themeSetting").checked = theme === "dark";
+      localStorage.setItem("mcqTheme", theme === "dark" ? "dark" : "light");
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+    }
+
+    function optionValues(q) {
+      return (q.options || []).map((option, index) => ({
+        index: typeof option === "object" ? String(option.index ?? String.fromCharCode(65 + index)) : String.fromCharCode(65 + index),
+        value: typeof option === "object" ? (option.value ?? "") : String(option ?? "")
+      }));
+    }
+
+    function normalizeAnswer(answer) {
+      const text = String(answer).trim();
+      return /^\d+$/.test(text) ? String.fromCharCode(65 + Number(text)) : text;
+    }
+
+    function tags(q) {
+      return q.tags || {};
+    }
+
+    function universities(q) {
+      return (tags(q).universities || []).map(v => v.name).filter(Boolean);
+    }
+    function years(q, university = "") {
+      return (tags(q).universities || [])
+        .filter(v => !university || v.name === university)
+        .flatMap(v => v.years || [])
+        .filter(Boolean);
+    }
+    function subjects(q) {
+      return (tags(q).subjects || []).map(v => v.name).filter(Boolean);
+    }
+    function papers(q, subject = "") {
+      return (tags(q).subjects || [])
+        .filter(s => !subject || s.name === subject)
+        .map(s => s.paper)
+        .filter(Boolean);
+    }
+    function chapters(q, subject = "", paper = "") {
+      return (tags(q).subjects || [])
+        .filter(s => (!subject || s.name === subject) && (!paper || s.paper === paper))
+        .flatMap(s => (s.chapters || []).map(c => c.name))
+        .filter(Boolean);
+    }
+    function topics(q, subject = "", paper = "", chapter = "") {
+      return (tags(q).subjects || [])
+        .filter(s => (!subject || s.name === subject) && (!paper || s.paper === paper))
+        .flatMap(s => (s.chapters || [])
+          .filter(c => !chapter || c.name === chapter)
+          .flatMap(c => c.topics || []))
+        .filter(Boolean);
+    }
+
+    function fillSelect(select, values) {
+      const current = select.value;
+      select.innerHTML = `<option value="">All ${select.dataset.label}</option>`;
+      [...new Set(values)].sort().forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        select.appendChild(option);
+      });
+      select.value = [...select.options].some(option => option.value === current) ? current : "";
+    }
+
+    function populateFilters() {
+      const university = document.getElementById("universityFilter");
+      university.dataset.label = "Universities";
+      fillSelect(university, questions.flatMap(universities));
+      const year = document.getElementById("yearFilter");
+      year.dataset.label = "Years";
+      fillSelect(year, questions.flatMap(years));
+      const subject = document.getElementById("subjectFilter");
+      subject.dataset.label = "Subjects";
+      fillSelect(subject, questions.flatMap(subjects));
+      const paper = document.getElementById("paperFilter");
+      paper.dataset.label = "Papers";
+      fillSelect(paper, questions.flatMap(papers));
+      const chapter = document.getElementById("chapterFilter");
+      chapter.dataset.label = "Chapters";
+      fillSelect(chapter, questions.flatMap(q => chapters(q)));
+      const topic = document.getElementById("topicFilter");
+      topic.dataset.label = "Topics";
+      fillSelect(topic, questions.flatMap(q => topics(q)));
+    }
+
+    function filteredQuestions() {
+      const university = document.getElementById("universityFilter").value;
+      const year = document.getElementById("yearFilter").value;
+      const subject = document.getElementById("subjectFilter").value;
+      const paper = document.getElementById("paperFilter").value;
+      const chapter = document.getElementById("chapterFilter").value;
+      const topic = document.getElementById("topicFilter").value;
+      return questions.filter(q =>
+        (!university || universities(q).includes(university)) &&
+        (!year || years(q, university).includes(year)) &&
+        (!subject || subjects(q).includes(subject)) &&
+        (!paper || papers(q, subject).includes(paper)) &&
+        (!chapter || chapters(q, subject, paper).includes(chapter)) &&
+        (!topic || topics(q, subject, paper, chapter).includes(topic))
+      );
+    }
+
+    function updateAvailableCount() {
+      const available = filteredQuestions().length;
+      const countInput = document.getElementById("questionCount");
+      document.getElementById("availableCount").textContent = `Available: ${available} question${available === 1 ? "" : "s"}`;
+      countInput.max = String(Math.max(available, 1));
+      if (document.getElementById("allQuestions").checked) countInput.value = String(available);
+      if (Number(countInput.value) > available && available > 0) countInput.value = String(available);
+    }
+
+    function shuffled(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderMath(container) {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(container, {
+          delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false},{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+          throwOnError:false
+        });
+      }
+    }
+
+    function formatTime(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+    }
+
+    function startTimer(minutes) {
+      clearInterval(timer);
+      remainingSeconds = minutes * 60;
+      document.getElementById("timer").textContent = formatTime(remainingSeconds);
+      timer = setInterval(() => {
+        remainingSeconds--;
+        document.getElementById("timer").textContent = formatTime(Math.max(0, remainingSeconds));
+        if (remainingSeconds <= 0) submitExam();
+      }, 1000);
+    }
+
+    function updateProgress() {
+      const answered = examQuestions.filter((_, index) => (answers[index] || []).length).length;
+      document.getElementById("examProgress").textContent = `${answered} / ${examQuestions.length} answered`;
+    }
+
+    function beginExam() {
+      const pool = filteredQuestions();
+      const useAll = document.getElementById("allQuestions").checked;
+      const requested = useAll ? pool.length : Number(document.getElementById("questionCount").value);
+      const minutes = Number(document.getElementById("timeMinutes").value);
+      if (!pool.length) return alert("No questions match these filters.");
+      if (useAll) document.getElementById("questionCount").value = String(pool.length);
+      if (requested > pool.length) return alert(`Only ${pool.length} questions are available for these filters.`);
+      if (!Number.isFinite(requested) || requested < 1) return alert("Enter a valid number of questions.");
+      if (!Number.isFinite(minutes) || minutes < 1) return alert("Enter a valid exam time.");
+      examQuestions = shuffled(pool).slice(0, Math.min(requested, pool.length));
+      answers = {};
+      showOnly(examScreen);
+      renderExam();
+      startTimer(minutes);
+    }
+
+    function renderExam() {
+      const container = document.getElementById("examQuestions");
+      container.innerHTML = examQuestions.map((q, qIndex) => {
+        const multi = (q.answers || []).length > 1;
+        return `<article class="question" data-question="${qIndex}">
+          <strong>Q${qIndex + 1}</strong>
+          <div class="q-desc">${escapeHtml(q.description || "")}</div>
+          <div class="options">${optionValues(q).map(option => `
+            <label class="option">
+              <input type="${multi ? "checkbox" : "radio"}" name="q${qIndex}" value="${escapeHtml(option.index)}">
+              <span>${escapeHtml(option.index)}. ${escapeHtml(option.value)}</span>
+            </label>`).join("")}</div>
+        </article>`;
+      }).join("");
+      container.querySelectorAll("input").forEach(input => input.addEventListener("change", () => {
+        const questionIndex = Number(input.closest(".question").dataset.question);
+        const selected = [...container.querySelectorAll(`input[name="q${questionIndex}"]:checked`)].map(el => el.value);
+        answers[questionIndex] = selected;
+        updateProgress();
+      }));
+      updateProgress();
+      setTimeout(() => renderMath(container), 50);
+    }
+
+    function submitExam() {
+      if (!examQuestions.length) return;
+      clearInterval(timer);
+      let correct = 0;
+      examQuestions.forEach((q, index) => {
+        const expected = new Set((q.answers || []).map(normalizeAnswer));
+        const chosen = new Set(answers[index] || []);
+        if (expected.size && expected.size === chosen.size && [...expected].every(answer => chosen.has(answer))) correct++;
+      });
+      const answered = examQuestions.filter((_, index) => (answers[index] || []).length).length;
+      const minutes = Math.max(0, Number(document.getElementById("timeMinutes").value));
+      const elapsed = Math.max(0, minutes * 60 - remainingSeconds);
+      const percentage = Math.round(correct / examQuestions.length * 100);
+      document.getElementById("resultsContent").innerHTML = `
+        <div class="summary">
+          <div><strong>Score</strong><br>${correct} / ${examQuestions.length}</div>
+          <div><strong>Percentage</strong><br>${percentage}%</div>
+          <div><strong>Answered</strong><br>${answered}</div>
+          <div><strong>Elapsed</strong><br>${formatTime(elapsed)}</div>
+        </div>`;
+      document.getElementById("resultsModal").classList.add("show");
+      const history = JSON.parse(localStorage.getItem("mcqExamHistory") || "[]");
+      history.unshift({ date:new Date().toLocaleString(), score:correct, total:examQuestions.length, percentage, elapsed });
+      localStorage.setItem("mcqExamHistory", JSON.stringify(history.slice(0,20)));
+    }
+
+    function showHistory() {
+      const history = JSON.parse(localStorage.getItem("mcqExamHistory") || "[]");
+      document.getElementById("historyList").innerHTML = history.length ? history.map(entry =>
+        `<div class="history-item"><strong>${escapeHtml(entry.date)}</strong><br>Score: ${entry.score} / ${entry.total} (${entry.percentage}%) · Time: ${formatTime(entry.elapsed || 0)}</div>`
+      ).join("") : '<div class="history-item">No exam history yet.</div>';
+      document.getElementById("historyModal").classList.add("show");
+    }
+
+    document.getElementById("startExamMenu").addEventListener("click", () => showOnly(setupScreen));
+    document.getElementById("backFromSetup").addEventListener("click", () => showOnly(menuScreen));
+    document.getElementById("historyMenu").addEventListener("click", showHistory);
+    document.getElementById("beginExam").addEventListener("click", beginExam);
+    document.getElementById("submitExam").addEventListener("click", submitExam);
+    document.getElementById("closeHistory").addEventListener("click", () => document.getElementById("historyModal").classList.remove("show"));
+    document.getElementById("closeResults").addEventListener("click", () => document.getElementById("resultsModal").classList.remove("show"));
+    const settingsToggle = document.getElementById("settingsToggle");
+    const settingsPanel = document.getElementById("settingsPanel");
+    settingsToggle.addEventListener("click", () => {
+      const isOpen = settingsPanel.classList.toggle("show");
+      settingsToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.getElementById("themeSetting").addEventListener("change", event =>
+      applyTheme(event.target.checked ? "dark" : "light")
+    );
+    document.addEventListener("click", event => {
+      if (!settingsPanel.contains(event.target) && !settingsToggle.contains(event.target)) {
+        settingsPanel.classList.remove("show");
+        settingsToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    applyTheme(localStorage.getItem("mcqTheme") === "dark" ? "dark" : "light");
+    const subjectFilter = document.getElementById("subjectFilter");
+    const paperFilter = document.getElementById("paperFilter");
+    const chapterFilter = document.getElementById("chapterFilter");
+    const topicFilter = document.getElementById("topicFilter");
+    subjectFilter.addEventListener("change", () => {
+      const subject = subjectFilter.value;
+      paperFilter.dataset.label = "Papers";
+      fillSelect(paperFilter, questions.flatMap(q => papers(q, subject)));
+      chapterFilter.dataset.label = "Chapters";
+      fillSelect(chapterFilter, questions.flatMap(q => chapters(q, subject, paperFilter.value)));
+      topicFilter.dataset.label = "Topics";
+      fillSelect(topicFilter, questions.flatMap(q => topics(q, subject, paperFilter.value, chapterFilter.value)));
+      updateAvailableCount();
+    });
+    paperFilter.addEventListener("change", () => {
+      const subject = subjectFilter.value;
+      const paper = paperFilter.value;
+      chapterFilter.dataset.label = "Chapters";
+      fillSelect(chapterFilter, questions.flatMap(q => chapters(q, subject, paper)));
+      topicFilter.dataset.label = "Topics";
+      fillSelect(topicFilter, questions.flatMap(q => topics(q, subject, paper, chapterFilter.value)));
+      updateAvailableCount();
+    });
+    chapterFilter.addEventListener("change", () => {
+      topicFilter.dataset.label = "Topics";
+      fillSelect(topicFilter, questions.flatMap(q =>
+        topics(q, subjectFilter.value, paperFilter.value, chapterFilter.value)
+      ));
+      updateAvailableCount();
+    });
+    ["universityFilter", "yearFilter", "topicFilter"].forEach(id =>
+      document.getElementById(id).addEventListener("change", updateAvailableCount)
+    );
+    document.getElementById("allQuestions").addEventListener("change", event => {
+      const countInput = document.getElementById("questionCount");
+      countInput.disabled = event.target.checked;
+      updateAvailableCount();
+    });
+
+    fetch(DATA_URL).then(response => {
+      if (!response.ok) throw new Error(`Could not load ${DATA_URL}`);
+      return response.json();
+    }).then(data => {
+      questions = data.questions || [];
+      populateFilters();
+      updateAvailableCount();
+    }).catch(error => alert(error.message));
+  </script>
+</body>
+</html>
